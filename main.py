@@ -6,6 +6,7 @@ import threading
 import logging
 import time
 import json
+import re
 import unicodedata
 
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -276,6 +277,24 @@ INFORMACION_EVA = [
     "Los EVA no son simples robots gigantes. Su naturaleza es bastante más complicada."
 ]
 
+INFORMACION_ANGELES = [
+    "Los Ángeles tienen formas y capacidades muy distintas; NERV debe adaptar su estrategia a cada encuentro.",
+    "No todos los Ángeles atacan de la misma manera. Algunos enfrentamientos requieren soluciones poco convencionales.",
+    "Los Ángeles son una de las mayores amenazas para Tokyo-3 y para los pilotos de los Evangelion."
+]
+
+INFORMACION_IMPACTOS = [
+    "Los Impactos son eventos centrales de Evangelion; sus causas y consecuencias dependen de la versión de la historia.",
+    "El Tercer Impacto está relacionado con el Proyecto de Instrumentalización Humana. Los detalles cambian entre la serie original y las películas.",
+    "La Instrumentalización Humana es uno de los planes más importantes de la trama. ¿Te refieres a la serie original o a las películas?"
+]
+
+INFORMACION_PILOTOS = [
+    "Shinji, Rei y Asuka son los pilotos principales. La historia también explora la relación de cada uno con su unidad.",
+    "La sincronización entre piloto y Evangelion es fundamental; no basta con saber manejar una máquina.",
+    "Los pilotos cargan con responsabilidades enormes. No es precisamente una infancia normal."
+]
+
 PERSONAJES = {
     "shinji": [
         "Shinji es un chico complicado, pero tiene más determinación de la que suele reconocer.",
@@ -336,6 +355,16 @@ def normalizar(texto):
     return texto
 
 
+def contiene_clave(texto, clave):
+    texto = normalizar(texto)
+    clave = normalizar(clave)
+    return re.search(rf"(?<!\w){re.escape(clave)}(?!\w)", texto) is not None
+
+
+def coincide_alguna(texto, claves):
+    return any(contiene_clave(texto, clave) for clave in claves)
+
+
 def elegir(lista):
     return random.choice(lista)
 
@@ -354,8 +383,8 @@ def es_pregunta(texto):
 
     return (
         "?" in texto
-        or any(p in t.split() for p in palabras)
-        or any(p in t for p in [
+        or coincide_alguna(t, palabras)
+        or coincide_alguna(t, [
             "te gusta", "que opinas",
             "sabes si", "conoces a",
             "como estas", "que piensas"
@@ -367,7 +396,7 @@ def detectar_personaje(texto):
     t = normalizar(texto)
 
     for personaje in PERSONAJES:
-        if personaje in t.split() or personaje in t:
+        if contiene_clave(t, personaje):
             return personaje
 
     return None
@@ -376,7 +405,7 @@ def detectar_personaje(texto):
 def detectar_tema(texto):
     t = normalizar(texto)
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "hola", "buenas", "buenos dias",
         "buenas noches", "que tal"
     ]):
@@ -387,36 +416,51 @@ def detectar_tema(texto):
     if personaje:
         return elegir(PERSONAJES[personaje])
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
+        "impacto", "impactos", "instrumentalizacion",
+        "complementacion humana", "lcl"
+    ]):
+        return elegir(INFORMACION_IMPACTOS)
+
+    if coincide_alguna(t, [
+        "piloto", "pilotos", "sincronizacion"
+    ]):
+        return elegir(INFORMACION_PILOTOS)
+
+    if coincide_alguna(t, [
+        "angel", "angeles", "apostol", "apostoles"
+    ]):
+        return elegir(INFORMACION_ANGELES)
+
+    if coincide_alguna(t, [
         "nerv", "organizacion", "organizacion nerv",
         "comandante", "geofront"
     ]):
         return elegir(INFORMACION_NERV)
 
-    if any(p in t for p in [
-        "evangelion", "anime", "tercer impacto",
-        "angel", "angeles"
+    if coincide_alguna(t, [
+        "evangelion", "anime", "serie"
     ]):
-        return "Evangelion tiene bastantes cosas que analizar. ¿Qué parte de la historia te interesa?"
+        return elegir(INFORMACION_EVA + INFORMACION_IMPACTOS + INFORMACION_ANGELES)
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "eva", "unidad", "robot gigante",
         "campo at"
     ]):
         return elegir(INFORMACION_EVA)
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "jajaja", "xd", "lol", "que risa"
     ]):
         return elegir(BROMAS)
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "aburrido", "aburrida",
         "no hay nada que hacer"
     ]):
         return elegir(PREGUNTAS_MISATO)
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "cansado", "cansada",
         "estoy triste", "dia dificil",
         "mal dia"
@@ -428,13 +472,13 @@ def detectar_tema(texto):
             "Bueno, podemos hablar un rato si te apetece."
         ])
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "broma", "cuenta algo gracioso",
         "hazme reir"
     ]):
         return elegir(BROMAS)
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "gustos", "que te gusta",
         "que prefieres", "comida favorita",
         "musica favorita"
@@ -490,22 +534,22 @@ RESPUESTAS_MISATO = {
 def responder_misato(texto):
     t = normalizar(texto)
 
-    if any(p in t for p in ["como te llamas", "quien eres", "tu nombre"]):
+    if coincide_alguna(t, ["como te llamas", "quien eres", "tu nombre"]):
         return elegir(RESPUESTAS_MISATO["nombre"])
 
-    if any(p in t for p in ["cuantos anos", "que edad tienes", "tu edad"]):
+    if coincide_alguna(t, ["cuantos anos", "que edad tienes", "tu edad"]):
         return elegir(RESPUESTAS_MISATO["edad"])
 
-    if any(p in t for p in ["donde trabajas", "que trabajo tienes", "tu trabajo"]):
+    if coincide_alguna(t, ["donde trabajas", "que trabajo tienes", "tu trabajo"]):
         return elegir(RESPUESTAS_MISATO["trabajo"])
 
-    if any(p in t for p in ["como estas", "estas bien", "que tal estas"]):
+    if coincide_alguna(t, ["como estas", "estas bien", "que tal estas"]):
         return elegir(RESPUESTAS_MISATO["estado"])
 
-    if any(p in t for p in ["comida favorita", "que comes", "comida te gusta"]):
+    if coincide_alguna(t, ["comida favorita", "que comes", "comida te gusta"]):
         return elegir(RESPUESTAS_MISATO["comida"])
 
-    if any(p in t for p in [
+    if coincide_alguna(t, [
         "que te gusta", "que prefieres",
         "tus gustos", "que haces en tu tiempo libre"
     ]):
@@ -521,21 +565,24 @@ def responder_misato(texto):
 def detectar_contexto(texto):
     t = normalizar(texto)
 
-    temas = {
-        "shinji": ["shinji"],
-        "asuka": ["asuka"],
-        "rei": ["rei", "ayanami"],
-        "kaworu": ["kaworu"],
-        "nerv": ["nerv"],
-        "eva": ["eva", "evangelion"],
-        "trabajo": ["trabajo", "comandante"],
-        "gustos": ["gusta", "prefieres", "favorito"],
-        "comida": ["comida", "comer"],
-        "musica": ["musica", "cancion"]
-    }
+    temas = [
+        ("shinji", ["shinji"]),
+        ("asuka", ["asuka"]),
+        ("rei", ["rei", "ayanami"]),
+        ("kaworu", ["kaworu"]),
+        ("impactos", ["impacto", "impactos", "instrumentalizacion", "lcl"]),
+        ("pilotos", ["piloto", "pilotos", "sincronizacion"]),
+        ("angeles", ["angel", "angeles", "apostol", "apostoles"]),
+        ("nerv", ["nerv", "geofront"]),
+        ("eva", ["evangelion", "eva", "unidad", "campo at"]),
+        ("trabajo", ["trabajo", "comandante"]),
+        ("gustos", ["gusta", "prefieres", "favorito"]),
+        ("comida", ["comida", "comer"]),
+        ("musica", ["musica", "cancion"])
+    ]
 
-    for tema, palabras in temas.items():
-        if any(p in t for p in palabras):
+    for tema, palabras in temas:
+        if coincide_alguna(t, palabras):
             return tema
 
     return None
@@ -557,7 +604,7 @@ def responder_pregunta(texto, canal_id):
     else:
         tema_anterior = contexto_canal.get(canal_id)
 
-        if tema_anterior and any(p in t for p in [
+        if tema_anterior and coincide_alguna(t, [
             "y ella", "y el", "y esa",
             "y ese", "y tu", "y que",
             "y el otro"
@@ -575,6 +622,15 @@ def responder_pregunta(texto, canal_id):
 
     if tema == "kaworu":
         return elegir(PERSONAJES["kaworu"])
+
+    if tema == "impactos":
+        return elegir(INFORMACION_IMPACTOS)
+
+    if tema == "pilotos":
+        return elegir(INFORMACION_PILOTOS)
+
+    if tema == "angeles":
+        return elegir(INFORMACION_ANGELES)
 
     if tema == "nerv":
         return elegir(INFORMACION_NERV)
@@ -962,8 +1018,6 @@ FRASES_SOAP = [
 # =========================================================
 
 def es_mensaje_para_misato(texto):
-    t = normalizar(texto)
-
     activadores = [
         "misato",
         "katsuragi",
@@ -971,7 +1025,34 @@ def es_mensaje_para_misato(texto):
         "nerv"
     ]
 
-    return any(p in t for p in activadores)
+    return coincide_alguna(texto, activadores)
+
+
+async def es_respuesta_a_misato(message):
+    referencia = message.reference
+
+    if referencia is None or referencia.message_id is None:
+        return False
+
+    mensaje_referenciado = referencia.resolved
+
+    if not isinstance(mensaje_referenciado, discord.Message):
+        try:
+            mensaje_referenciado = await message.channel.fetch_message(
+                referencia.message_id
+            )
+        except discord.NotFound:
+            return False
+        except discord.Forbidden:
+            return False
+        except discord.HTTPException as error:
+            logger.warning("No pude revisar el mensaje citado: %s", error)
+            return False
+
+    return (
+        bot.user is not None
+        and mensaje_referenciado.author.id == bot.user.id
+    )
 
 
 @bot.event
@@ -1010,6 +1091,8 @@ async def on_message(message):
 
         return
 
+    respuesta_a_misato = await es_respuesta_a_misato(message)
+
     texto = message.content
     t = normalizar(texto)
 
@@ -1021,12 +1104,13 @@ async def on_message(message):
 
     mencionada = bot.user in message.mentions
     llamada = es_mensaje_para_misato(t)
+    dirigido = mencionada or llamada or respuesta_a_misato
 
     # Preguntas sobre Misato
     respuesta_misato = responder_misato(texto)
 
     if respuesta_misato and (
-        mencionada or llamada
+        dirigido
         or "tu " in t
         or "te gusta" in t
         or "quien eres" in t
@@ -1040,7 +1124,7 @@ async def on_message(message):
         return
 
     # Preguntas directas
-    if mencionada or llamada:
+    if dirigido:
         respuesta = responder_pregunta(
             texto,
             message.channel.id
@@ -1058,7 +1142,7 @@ async def on_message(message):
 
     # Preguntas generales dirigidas a Misato
     if es_pregunta(texto):
-        if any(p in t for p in [
+        if coincide_alguna(t, [
             "tu ", "te gusta", "prefieres",
             "que opinas", "conoces",
             "sabes", "eres", "estas"
