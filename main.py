@@ -32,6 +32,7 @@ intents.message_content = True
 intents.members = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
+bot.remove_command("help")
 
 # =========================================================
 # VARIABLES INTERNAS
@@ -718,7 +719,7 @@ async def on_ready():
         charla_espontanea.start()
 
 
-@bot.command(name="ayuda")
+@bot.command(name="ayuda", aliases=["help"])
 async def ayuda(ctx):
     embed = discord.Embed(
         title="Misato Katsuragi | NERV",
@@ -733,7 +734,19 @@ async def ayuda(ctx):
             "`!hola` — Saludo\n"
             "`!broma` — Una de mis bromas\n"
             "`!gustos` — Mis preferencias\n"
-            "`!pregunta` — Una pregunta para ti"
+            "`!pregunta` — Una pregunta para ti\n"
+            "`@Misato` — Pregunta o habla conmigo\n"
+            "`Responder al bot` — Continúa una conversación"
+        ),
+        inline=False
+    )
+
+    embed.add_field(
+        name="Palabras que reconoce",
+        value=(
+            "Shinji, Asuka, Rei, Kaworu\n"
+            "Evangelion, EVA, pilotos, Ángeles, Impacto\n"
+            "NERV, Gendo, Ritsuko, Kaji, café"
         ),
         inline=False
     )
