@@ -1057,9 +1057,16 @@ def es_mencion_a_misato(message):
     if bot.user is None:
         return False
 
+    user_id = bot.user.id
+    mencion_literal = re.search(
+        rf"<@!?{user_id}>",
+        message.content
+    )
+
     return (
-        bot.user.id in message.raw_mentions
-        or any(mention.id == bot.user.id for mention in message.mentions)
+        mencion_literal is not None
+        or user_id in message.raw_mentions
+        or any(mention.id == user_id for mention in message.mentions)
     )
 
 
@@ -1137,6 +1144,14 @@ async def on_message(message):
     mencionada = es_mencion_a_misato(message)
     llamada = es_mensaje_para_misato(t)
     dirigido = mencionada or llamada or respuesta_a_misato
+
+    if message.raw_mentions:
+        logger.info(
+            "Menciones en canal %s: IDs=%s; ID de Misato=%s",
+            message.channel.id,
+            message.raw_mentions,
+            bot.user.id if bot.user else None
+        )
 
     if mencionada:
         logger.info("Mención de Misato recibida en canal %s", message.channel.id)
