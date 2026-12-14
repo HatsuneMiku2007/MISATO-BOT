@@ -20,7 +20,6 @@ from discord.ext import commands, tasks
 
 TOKEN = os.getenv("DISCORD_TOKEN")
 OWNER_ID = int(os.getenv("OWNER_ID", "0"))
-SOAP_BOT_ID = int(os.getenv("SOAP_BOT_ID", "0"))
 
 ARCHIVO_ESTADO = "misato_estado.json"
 
@@ -40,8 +39,6 @@ bot.remove_command("help")
 
 ultimo_canal_activo = {}
 ultimo_mensaje_espontaneo = {}
-cooldown_respuestas = {}
-cooldown_soap = {}
 
 contexto_canal = {}
 
@@ -571,6 +568,9 @@ def detectar_contexto(texto):
         ("asuka", ["asuka"]),
         ("rei", ["rei", "ayanami"]),
         ("kaworu", ["kaworu"]),
+        ("gendo", ["gendo", "gendou"]),
+        ("ritsuko", ["ritsuko", "akagi"]),
+        ("kaji", ["kaji", "ryoji"]),
         ("impactos", ["impacto", "impactos", "instrumentalizacion", "lcl"]),
         ("pilotos", ["piloto", "pilotos", "sincronizacion"]),
         ("angeles", ["angel", "angeles", "apostol", "apostoles"]),
@@ -635,6 +635,9 @@ def responder_pregunta(texto, canal_id):
 
     if tema == "kaworu":
         return elegir(PERSONAJES["kaworu"])
+
+    if tema in ("gendo", "ritsuko", "kaji"):
+        return elegir(PERSONAJES[tema])
 
     if tema == "impactos":
         return elegir(INFORMACION_IMPACTOS)
@@ -730,19 +733,18 @@ async def ayuda(ctx):
     embed.add_field(
         name="Conversación",
         value=(
-            "`!misato` — Habla conmigo\n"
+            "`!misato [texto]` — Habla conmigo o pregunta sobre Evangelion\n"
             "`!hola` — Saludo\n"
             "`!broma` — Una de mis bromas\n"
             "`!gustos` — Mis preferencias\n"
-            "`!pregunta` — Una pregunta para ti\n"
-            "`@Misato` — Pregunta o habla conmigo\n"
-            "`Responder al bot` — Continúa una conversación"
+            "`!pregunta [texto]` — Pregunta algo o recibe una pregunta\n"
+            "`!rol` — Ver interacciones de rol; usa `!rol [texto]` para hablar"
         ),
         inline=False
     )
 
     embed.add_field(
-        name="Palabras que reconoce",
+        name="Temas que reconoce",
         value=(
             "Shinji, Asuka, Rei, Kaworu\n"
             "Evangelion, EVA, pilotos, Ángeles, Impacto\n"
@@ -785,10 +787,26 @@ async def hola(ctx):
 
 
 @bot.command(name="misato")
-async def misato(ctx):
-    await ctx.send(adaptar_respuesta(
-        elegir(BROMAS + COMENTARIOS + GUSTOS)
-    ))
+async def misato(ctx, *, texto=None):
+    if not texto:
+        await ctx.send(adaptar_respuesta(elegir(BROMAS + COMENTARIOS + GUSTOS)))
+        return
+
+    respuesta = responder_misato(texto) or responder_pregunta(
+        texto,
+        ctx.channel.id
+    )
+
+    if respuesta is None:
+        respuesta = detectar_tema(texto)
+
+    if respuesta is None:
+        respuesta = (
+            "No estoy segura de qué quieres saber. Prueba con un personaje, "
+            "NERV, pilotos, Ángeles, Impactos o Evangelion."
+        )
+
+    await ctx.send(adaptar_respuesta(respuesta))
 
 
 @bot.command(name="broma")
@@ -802,8 +820,116 @@ async def gustos(ctx):
 
 
 @bot.command(name="pregunta")
-async def pregunta(ctx):
-    await ctx.send(adaptar_respuesta(elegir(PREGUNTAS_MISATO)))
+async def pregunta(ctx, *, texto=None):
+    if not texto:
+        await ctx.send(adaptar_respuesta(elegir(PREGUNTAS_MISATO)))
+        return
+
+    respuesta = responder_misato(texto) or responder_pregunta(
+        texto,
+        ctx.channel.id
+    )
+
+    if respuesta is None:
+        respuesta = detectar_tema(texto)
+
+    if respuesta is None:
+        respuesta = "No entendí bien la pregunta. Prueba con `!misato [tu pregunta]`."
+
+    await ctx.send(adaptar_respuesta(respuesta))
+
+
+RESPUESTAS_ROL = [
+    (
+        ["te amo", "te quiero", "te adoro"],
+        [
+            "Ay, qué tierno. Yo también te tengo mucho cariño.",
+            "No me digas esas cosas de repente... aunque admito que me alegra oírlo.",
+            "Yo también te quiero. Pero no te acostumbres a verme tan sentimental."
+        ]
+    ),
+    (
+        ["te extraño", "te echo de menos", "me haces falta"],
+        [
+            "¿De verdad? Bueno... yo también me alegro cuando vienes a hablar conmigo.",
+            "No te pongas demasiado sentimental. Aunque sí, también te extrañé.",
+            "Entonces quédate un rato y cuéntame cómo te fue."
+        ]
+    ),
+    (
+        ["abrazo", "abrazame", "necesito un abrazo"],
+        [
+            "Ven aquí, te doy un abrazo. A veces hace falta uno.",
+            "Claro. *Te da un abrazo cálido.* ¿Te sientes un poco mejor?",
+            "Un abrazo no arregla todo, pero puede ayudar. Aquí estoy."
+        ]
+    ),
+    (
+        ["beso", "besame"],
+        [
+            "¡Eh, no te aceleres! *Sonríe con picardía.*",
+            "Te mando un beso en la mejilla. No digas que no soy amable.",
+            "Mmm... quizá primero invítame a un café."
+        ]
+    ),
+    (
+        ["como estas", "estas bien", "que tal estas"],
+        [
+            "Estoy bien, gracias por preguntar. Un poco cansada, pero bien.",
+            "Más o menos; un café y una conversación me vendrían bien.",
+            "Todo tranquilo por ahora. ¿Y tú, cómo estás?"
+        ]
+    ),
+    (
+        ["que te gusta", "que te encanta", "tus gustos", "que prefieres"],
+        [
+            "Me gusta el café, conversar y disfrutar de un día sin emergencias.",
+            "Una buena comida, las personas de confianza y un rato libre. En ese orden.",
+            "Me gusta salir, bromear y olvidarme un poco del papeleo de NERV."
+        ]
+    ),
+    (
+        ["que haces", "que estas haciendo", "en que andas"],
+        [
+            "Intento ponerme al día con unos informes. Preferiría estar tomando café.",
+            "Ahora mismo charlo contigo. Es mejor que otra reunión de NERV.",
+            "Descansando un momento antes de que aparezca otro problema."
+        ]
+    ),
+    (
+        ["tengo hambre", "que comemos", "vamos a comer"],
+        [
+            "¡Buena idea! Después de un día largo, cualquier comida sabe mejor.",
+            "Algo rico y sin tener que cocinarlo yo. ¿Qué se te antoja?",
+            "Primero café... aunque admito que también me dio hambre."
+        ]
+    )
+]
+
+
+def responder_rol(texto):
+    for claves, respuestas in RESPUESTAS_ROL:
+        if coincide_alguna(texto, claves):
+            return elegir(respuestas)
+
+    return elegir([
+        "Te escucho. Puedes preguntarme cómo estoy, qué me gusta o qué estoy haciendo.",
+        "¿Mmm? Cuéntame un poco más; no soy buena adivinando.",
+        "Estoy aquí contigo. ¿Qué te gustaría hacer o conversar?"
+    ])
+
+
+@bot.command(name="rol")
+async def rol(ctx, *, texto=None):
+    if not texto:
+        await ctx.send(
+            "Interacciones de rol: `!rol te amo`, `!rol abrázame`, "
+            "`!rol ¿cómo estás?`, `!rol ¿qué te gusta?` o "
+            "`!rol ¿qué estás haciendo?`."
+        )
+        return
+
+    await ctx.send(adaptar_respuesta(responder_rol(texto)))
 
 
 @bot.command(name="nerv")
@@ -982,7 +1108,7 @@ def elegir_respuesta_espontanea():
     return adaptar_respuesta(elegir(lista))
 
 
-@tasks.loop(minutes=15)
+@tasks.loop(minutes=60)
 async def charla_espontanea():
     ahora = time.time()
 
@@ -990,30 +1116,27 @@ async def charla_espontanea():
         canal_id
         for canal_id, ultima in ultimo_canal_activo.items()
         if ahora - ultima < 3600
-        and ahora - ultimo_mensaje_espontaneo.get(canal_id, 0) > 2700
+        and ahora - ultimo_mensaje_espontaneo.get(canal_id, 0) >= 3600
     ]
 
     if not candidatos:
         return
 
-    if random.random() > 0.35:
-        return
+    for canal_id in candidatos:
+        canal = bot.get_channel(canal_id)
 
-    canal_id = elegir(candidatos)
-    canal = bot.get_channel(canal_id)
+        if canal is None:
+            continue
 
-    if canal is None:
-        return
-
-    try:
-        await canal.send(elegir_respuesta_espontanea())
-        ultimo_mensaje_espontaneo[canal_id] = ahora
-
-    except (discord.Forbidden, discord.HTTPException):
-        logger.warning(
-            "No pude enviar un mensaje espontáneo en %s",
-            canal_id
-        )
+        try:
+            await canal.send(elegir_respuesta_espontanea())
+            ultimo_mensaje_espontaneo[canal_id] = ahora
+        except (discord.Forbidden, discord.HTTPException) as error:
+            logger.warning(
+                "No pude enviar un mensaje espontáneo en %s: %s",
+                canal_id,
+                error
+            )
 
 
 @charla_espontanea.before_loop
@@ -1021,214 +1144,13 @@ async def antes_de_charla():
     await bot.wait_until_ready()
 
 
-# =========================================================
-# INTERACCION CON SOAP
-# =========================================================
-
-FRASES_SOAP = [
-    "¡Soap! ¿Otra vez metido en problemas?",
-    "MacTavish, espero que esta vez tengas un plan decente.",
-    "Soap, ¿puedes explicarme por qué siempre hay tanto ruido cuando apareces?",
-    "¡Ah, eres tú! ¿Qué tal va la 141?",
-    "Dile a Price que no pienso rellenar más informes hoy.",
-    "Soap, tengo una pregunta: ¿alguna vez haces algo tranquilamente?",
-    "Me pregunto cuánto tardarías en causar un problema en NERV.",
-    "¡Hola, Soap! ¿Cómo está el equipo?",
-    "Creo que voy a necesitar café antes de escuchar tu próximo informe."
-]
-
-
-# =========================================================
-# RESPUESTAS A MENSAJES
-# =========================================================
-
-def es_mensaje_para_misato(texto):
-    activadores = [
-        "misato",
-        "katsuragi",
-        "comandante",
-        "nerv"
-    ]
-
-    return coincide_alguna(texto, activadores)
-
-
-def es_mencion_a_misato(message):
-    if bot.user is None:
-        return False
-
-    user_id = bot.user.id
-    mencion_literal = re.search(
-        rf"<@!?{user_id}>",
-        message.content
-    )
-
-    return (
-        mencion_literal is not None
-        or user_id in message.raw_mentions
-        or any(mention.id == user_id for mention in message.mentions)
-    )
-
-
-async def es_respuesta_a_misato(message):
-    referencia = message.reference
-
-    if referencia is None or referencia.message_id is None:
-        return False
-
-    mensaje_referenciado = referencia.resolved
-
-    if not isinstance(mensaje_referenciado, discord.Message):
-        try:
-            mensaje_referenciado = await message.channel.fetch_message(
-                referencia.message_id
-            )
-        except discord.NotFound:
-            return False
-        except discord.Forbidden:
-            return False
-        except discord.HTTPException as error:
-            logger.warning("No pude revisar el mensaje citado: %s", error)
-            return False
-
-    return (
-        bot.user is not None
-        and mensaje_referenciado.author.id == bot.user.id
-    )
-
-
 @bot.event
 async def on_message(message):
-    if message.author == bot.user:
-        return
-
-    if message.guild is None:
-        await bot.process_commands(message)
-        return
-
-    # Registrar actividad humana
-    if not message.author.bot:
+    if message.guild is not None and not message.author.bot:
         ultimo_canal_activo[message.channel.id] = time.time()
         registrar_actividad()
 
-    # Procesar comandos
     await bot.process_commands(message)
-
-    if message.content.startswith("!"):
-        return
-
-    # Ignorar otros bots salvo Soap
-    if message.author.bot:
-
-        if SOAP_BOT_ID and message.author.id == SOAP_BOT_ID:
-            ahora = time.time()
-            ultimo = cooldown_soap.get(message.channel.id, 0)
-
-            if ahora - ultimo > 25 and random.random() < 0.40:
-                await message.channel.send(
-                    elegir(FRASES_SOAP)
-                )
-
-                cooldown_soap[message.channel.id] = ahora
-
-        return
-
-    respuesta_a_misato = await es_respuesta_a_misato(message)
-
-    texto = message.content
-    t = normalizar(texto)
-
-    ahora = time.time()
-    ultimo = cooldown_respuestas.get(message.channel.id, 0)
-
-    mencionada = es_mencion_a_misato(message)
-    llamada = es_mensaje_para_misato(t)
-    dirigido = mencionada or llamada or respuesta_a_misato
-
-    if message.raw_mentions:
-        logger.info(
-            "Menciones en canal %s: IDs=%s; ID de Misato=%s",
-            message.channel.id,
-            message.raw_mentions,
-            bot.user.id if bot.user else None
-        )
-
-    if mencionada:
-        logger.info("Mención de Misato recibida en canal %s", message.channel.id)
-
-    if ahora - ultimo < 12 and not dirigido:
-        return
-
-    # Preguntas sobre Misato
-    respuesta_misato = responder_misato(texto)
-
-    if respuesta_misato and (
-        dirigido
-        or "tu " in t
-        or "te gusta" in t
-        or "quien eres" in t
-        or "como te llamas" in t
-    ):
-        await message.channel.send(
-            adaptar_respuesta(respuesta_misato)
-        )
-
-        cooldown_respuestas[message.channel.id] = ahora
-        return
-
-    # Preguntas directas
-    if dirigido:
-        respuesta = responder_pregunta(
-            texto,
-            message.channel.id
-        )
-
-        if respuesta is None:
-            respuesta = detectar_tema(texto)
-
-        if respuesta is None:
-            respuesta = elegir(COMENTARIOS + BROMAS)
-
-        await message.channel.send(
-            adaptar_respuesta(respuesta)
-        )
-
-        cooldown_respuestas[message.channel.id] = ahora
-        return
-
-    # Preguntas generales dirigidas a Misato
-    if es_pregunta(texto):
-        if coincide_alguna(t, [
-            "tu ", "te gusta", "prefieres",
-            "que opinas", "conoces",
-            "sabes", "eres", "estas"
-        ]):
-            if random.random() < 0.55:
-                respuesta = responder_pregunta(
-                    texto,
-                    message.channel.id
-                )
-
-                if respuesta:
-                    await message.channel.send(
-                        adaptar_respuesta(respuesta)
-                    )
-
-                    cooldown_respuestas[message.channel.id] = ahora
-                    return
-
-    # Conversación espontánea ocasional
-    if len(t) > 5 and random.random() < 0.025:
-        respuesta = detectar_tema(texto)
-
-        if respuesta is None:
-            respuesta = elegir(COMENTARIOS + BROMAS)
-
-        await message.channel.send(
-            adaptar_respuesta(respuesta)
-        )
-
-        cooldown_respuestas[message.channel.id] = ahora
 
 
 # =========================================================
