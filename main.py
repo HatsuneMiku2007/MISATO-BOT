@@ -63,7 +63,7 @@ class HealthHandler(BaseHTTPRequestHandler):
 
 def iniciar_servidor_web():
     port = int(os.environ.get("PORT", 10000))
-    server = HTTPServer(("0.0.0.0", port))
+    server = HTTPServer(("0.0.0.0", port), HealthHandler)
     server.serve_forever()
 
 
