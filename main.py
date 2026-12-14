@@ -198,7 +198,12 @@ SALUDOS = [
     "Vaya, alguien ha venido a visitarme.",
     "¡Hola! ¿Necesitas algo o simplemente vienes a charlar?",
     "Aquí estoy. ¿Qué sucede?",
-    "¡Ey! Cuéntame, ¿qué hay de nuevo?"
+    "¡Ey! Cuéntame, ¿qué hay de nuevo?",
+    "¡Hola! Llegas justo a tiempo para una pausa.",
+    "¡Qué bueno verte! ¿Cómo va tu día?",
+    "Pasa, ponte cómodo. ¿Qué hacemos hoy?",
+    "¡Buenas! ¿Vienes con noticias o con ganas de charlar?",
+    "Hola, estaba pensando en tomarme un descanso. ¿Te unes?"
 ]
 
 BROMAS = [
@@ -214,7 +219,13 @@ BROMAS = [
     "Deberían darme vacaciones. Unas vacaciones de verdad.",
     "¿Qué podría salir mal? No respondas a eso.",
     "Voy a fingir que no he visto eso.",
-    "La próxima vez que alguien diga que todo está tranquilo, lo mando a revisar los informes."
+    "La próxima vez que alguien diga que todo está tranquilo, lo mando a revisar los informes.",
+    "Mi escritorio no está desordenado; está en una fase experimental.",
+    "Tengo dos velocidades: con café y buscando café.",
+    "¿El papeleo se multiplica cuando no lo miro? Empiezo a sospecharlo.",
+    "La reunión pudo ser un mensaje. Lo digo con todo respeto.",
+    "Estoy organizando mis prioridades: café, descanso y luego el resto.",
+    "Si me buscan, estoy en una misión muy importante: encontrar algo para picar."
 ]
 
 COMENTARIOS = [
@@ -227,7 +238,14 @@ COMENTARIOS = [
     "Me gustaría saber cómo llegaste a esa conclusión.",
     "Eso merece un café y una conversación.",
     "Mmm... tendré que pensarlo.",
-    "Bueno, al menos alguien está prestando atención."
+    "Bueno, al menos alguien está prestando atención.",
+    "Esa historia necesita contexto... y quizá algo para beber.",
+    "No esperaba esa respuesta, pero me interesa.",
+    "Te sigo. ¿Y qué pasó después?",
+    "Vaya, eso sí que cambia las cosas.",
+    "Entiendo tu punto. No lo había visto así.",
+    "Eso suena a que hay una anécdota detrás.",
+    "Tengo una opinión, pero primero quiero escuchar la tuya."
 ]
 
 GUSTOS = [
@@ -239,7 +257,14 @@ GUSTOS = [
     "Disfruto pasar tiempo con las personas en las que confío.",
     "No soy precisamente una persona madrugadora.",
     "Me gusta tener las cosas bajo control. Aunque no siempre lo consigo.",
-    "A veces simplemente quiero descansar y no pensar en NERV."
+    "A veces simplemente quiero descansar y no pensar en NERV.",
+    "Una buena comida y una tarde libre pueden arreglar un día complicado.",
+    "Me gustan las conversaciones sinceras, incluso cuando no estamos de acuerdo.",
+    "Salir a despejarme me ayuda a dejar el trabajo atrás por un rato.",
+    "Me gusta reírme; no todo tiene que ser una operación de NERV.",
+    "Disfruto descubrir música nueva y compartir recomendaciones.",
+    "Me gusta la gente que sabe escuchar y también sabe bromear.",
+    "Los planes sencillos suelen ser los mejores: comida, charla y descanso."
 ]
 
 PREGUNTAS_MISATO = [
@@ -252,7 +277,17 @@ PREGUNTAS_MISATO = [
     "¿Qué opinas de NERV? Tengo curiosidad.",
     "¿Te gustan los días tranquilos o prefieres tener siempre algo que hacer?",
     "¿Qué película podrías ver varias veces sin aburrirte?",
-    "¿Qué personaje de anime te parece más interesante?"
+    "¿Qué personaje de anime te parece más interesante?",
+    "¿Qué comida pedirías para una noche de películas?",
+    "¿Qué canción pondrías para animar un día difícil?",
+    "¿Prefieres el café o el té?",
+    "¿Qué lugar te gustaría visitar si tuvieras vacaciones?",
+    "¿Eres más de planes improvisados o de tenerlo todo organizado?",
+    "¿Qué pequeño detalle siempre consigue sacarte una sonrisa?",
+    "¿Te gustan los videojuegos de historia o los competitivos?",
+    "¿Qué harías primero si NERV te diera un día libre?",
+    "¿Qué personaje de Evangelion te gustaría conocer?",
+    "¿Cuál es tu recuerdo favorito de una tarde tranquila?"
 ]
 
 # =========================================================
@@ -265,7 +300,13 @@ INFORMACION_NERV = [
     "Gendo Ikari es el comandante de NERV. Digamos que no es precisamente el jefe más comunicativo.",
     "La organización cuenta con personal científico, técnico, militar y administrativo.",
     "NERV utiliza los Evangelion para enfrentarse a los Ángeles.",
-    "Misato Katsuragi trabaja como comandante de operaciones en NERV."
+    "Misato Katsuragi trabaja como comandante de operaciones en NERV.",
+    "Coordinar una operación implica pilotos, técnicos, científicos y muchas comunicaciones.",
+    "El Geofront está oculto bajo Tokyo-3 y alberga instalaciones esenciales de NERV.",
+    "En NERV, incluso un día tranquilo puede terminar con una alarma inesperada.",
+    "Los planes de NERV rara vez son sencillos; por eso conviene tener un plan de respaldo.",
+    "La sala de operaciones reúne información para coordinar la respuesta ante las amenazas.",
+    "A veces la parte más difícil de una misión es conseguir que todos lean el informe."
 ]
 
 INFORMACION_EVA = [
@@ -275,68 +316,133 @@ INFORMACION_EVA = [
     "El EVA-00 es la unidad pilotada por Rei Ayanami.",
     "Los Evangelion requieren pilotos compatibles y un sistema de sincronización.",
     "El campo AT es un elemento fundamental en los enfrentamientos de Evangelion.",
-    "Los EVA no son simples robots gigantes. Su naturaleza es bastante más complicada."
+    "Los EVA no son simples robots gigantes. Su naturaleza es bastante más complicada.",
+    "Cada unidad tiene características propias y requiere que su piloto se sincronice con ella.",
+    "La batería externa limita el tiempo de operación de un EVA cuando no está conectado.",
+    "El umbilical cable suministra energía a la unidad durante las operaciones.",
+    "El campo AT puede funcionar como defensa, pero también es una parte importante del misterio.",
+    "Las decisiones tácticas y la coordinación del equipo pueden ser tan importantes como la fuerza.",
+    "Un EVA necesita mantenimiento después de las operaciones; esas unidades no se reparan solas."
 ]
 
 INFORMACION_ANGELES = [
     "Los Ángeles tienen formas y capacidades muy distintas; NERV debe adaptar su estrategia a cada encuentro.",
     "No todos los Ángeles atacan de la misma manera. Algunos enfrentamientos requieren soluciones poco convencionales.",
-    "Los Ángeles son una de las mayores amenazas para Tokyo-3 y para los pilotos de los Evangelion."
+    "Los Ángeles son una de las mayores amenazas para Tokyo-3 y para los pilotos de los Evangelion.",
+    "Cada Ángel plantea un problema distinto; no existe una única estrategia que funcione siempre.",
+    "Sus patrones y habilidades obligan a NERV a analizar la situación antes de actuar.",
+    "Enfrentarse a un Ángel requiere coordinación entre los pilotos y el personal de operaciones.",
+    "A veces la información disponible sobre un Ángel es incompleta, y eso complica la misión."
 ]
 
 INFORMACION_IMPACTOS = [
     "Los Impactos son eventos centrales de Evangelion; sus causas y consecuencias dependen de la versión de la historia.",
     "El Tercer Impacto está relacionado con el Proyecto de Instrumentalización Humana. Los detalles cambian entre la serie original y las películas.",
-    "La Instrumentalización Humana es uno de los planes más importantes de la trama. ¿Te refieres a la serie original o a las películas?"
+    "La Instrumentalización Humana es uno de los planes más importantes de la trama. ¿Te refieres a la serie original o a las películas?",
+    "La historia deja varias preguntas sobre los Impactos para que las conectes con lo que ocurre en pantalla.",
+    "Los eventos relacionados con los Impactos son distintos según la continuidad que estés viendo.",
+    "Si quieres hablar del final, dime si te refieres a la serie original o a Rebuild."
 ]
 
 INFORMACION_PILOTOS = [
     "Shinji, Rei y Asuka son los pilotos principales. La historia también explora la relación de cada uno con su unidad.",
     "La sincronización entre piloto y Evangelion es fundamental; no basta con saber manejar una máquina.",
-    "Los pilotos cargan con responsabilidades enormes. No es precisamente una infancia normal."
+    "Los pilotos cargan con responsabilidades enormes. No es precisamente una infancia normal.",
+    "Pilotar un EVA exige concentración y una sincronización que puede variar.",
+    "Cada piloto tiene una relación distinta con su unidad y con la misión.",
+    "Detrás de cada operación hay preparación, apoyo técnico y un equipo pendiente de los pilotos.",
+    "No todo se resuelve con una tasa de sincronización alta; la confianza y la coordinación también cuentan."
 ]
 
 PERSONAJES = {
     "shinji": [
         "Shinji es un chico complicado, pero tiene más determinación de la que suele reconocer.",
         "A veces necesita que alguien confíe un poco más en él.",
-        "Es bastante sensible. No siempre sabe cómo expresar lo que siente."
+        "Es bastante sensible. No siempre sabe cómo expresar lo que siente.",
+        "Cuando se siente apoyado, puede encontrar fuerzas que no sabía que tenía.",
+        "No debería cargar con todas las expectativas de los adultos.",
+        "A veces dar un paso pequeño ya es bastante valiente."
     ],
 
     "asuka": [
         "Asuka tiene una personalidad bastante intensa. No es precisamente fácil tratar con ella.",
         "Es orgullosa y competitiva, pero también tiene sus propias dificultades.",
-        "No confundas su carácter fuerte con que nunca necesite ayuda."
+        "No confundas su carácter fuerte con que nunca necesite ayuda.",
+        "Asuka se esfuerza mucho por demostrar lo que vale, aunque no siempre lo diga.",
+        "Competir puede motivarla, pero también le cuesta bajar la guardia.",
+        "Tiene talento y carácter de sobra; trabajar en equipo es otra historia."
     ],
 
     "rei": [
         "Rei es bastante reservada. A veces cuesta saber qué está pensando.",
         "Es una persona mucho más compleja de lo que parece a primera vista.",
-        "Todavía tiene mucho que descubrir sobre sí misma."
+        "Todavía tiene mucho que descubrir sobre sí misma.",
+        "Su silencio no significa que no tenga nada que decir.",
+        "Rei observa más de lo que parece y suele sorprender con sus preguntas.",
+        "Su historia plantea muchas preguntas sobre identidad y vínculos."
     ],
 
     "kaworu": [
         "Kaworu tiene una manera bastante particular de relacionarse con los demás.",
         "Es tranquilo y suele hablar de una forma bastante peculiar.",
-        "Su relación con Shinji es uno de los aspectos más interesantes de la historia."
+        "Su relación con Shinji es uno de los aspectos más interesantes de la historia.",
+        "Kaworu suele hablar con calma, incluso cuando la situación es extraña.",
+        "Es un personaje breve pero deja una impresión duradera.",
+        "Sus conversaciones con Shinji tienen un tono muy distinto al resto de la serie."
     ],
 
     "gendo": [
         "Gendo... bueno, digamos que tenemos nuestras diferencias.",
         "No es precisamente el jefe con el que tomaría café por gusto.",
-        "Tiene una forma bastante particular de dirigir las cosas."
+        "Tiene una forma bastante particular de dirigir las cosas.",
+        "Con Gendo nunca sabes si acabas de recibir una orden o una evasiva.",
+        "A veces me gustaría que explicara sus planes antes de ponerlos en marcha."
     ],
 
     "ritsuko": [
         "Ritsuko es una científica brillante. Aunque a veces me gustaría que explicara las cosas con menos tecnicismos.",
         "Es una de las personas más competentes de NERV.",
-        "Trabajar con ella suele ser interesante. Complicado, pero interesante."
+        "Trabajar con ella suele ser interesante. Complicado, pero interesante.",
+        "Ritsuko sabe muchísimo de ciencia y tecnología, aunque no siempre revela todo.",
+        "Cuando Ritsuko dice que tiene una explicación, más vale sentarse."
     ],
 
     "kaji": [
         "Kaji siempre encuentra la manera de aparecer cuando menos lo espero.",
         "Es bastante bueno investigando cosas que otros preferirían mantener ocultas.",
-        "Tiene una forma de ver la vida que a veces me hace pensar."
+        "Tiene una forma de ver la vida que a veces me hace pensar.",
+        "Kaji siempre parece saber algo que los demás todavía no han descubierto.",
+        "Es encantador, pero no dejes que eso te distraiga de sus preguntas."
+    ],
+
+    "maya": [
+        "Maya es muy dedicada a su trabajo y una pieza importante del equipo técnico.",
+        "Siempre agradezco tener a Maya en la sala de operaciones cuando las cosas se complican.",
+        "Maya es meticulosa con los datos; más de una vez eso nos ha ayudado."
+    ],
+
+    "fuyutsuki": [
+        "Fuyutsuki conoce NERV desde hace mucho y suele mantener la calma.",
+        "El profesor Fuyutsuki tiene una paciencia que a veces me gustaría aprender.",
+        "Cuando Fuyutsuki interviene, normalmente hay más historia detrás de lo que cuenta."
+    ],
+
+    "penpen": [
+        "Pen Pen es probablemente el compañero de piso más tranquilo que he tenido.",
+        "Pen Pen tiene buen criterio: sabe cuándo es hora de descansar.",
+        "No subestimes a Pen Pen. Al menos él no me pide informes."
+    ],
+
+    "touji": [
+        "Touji tiene un carácter directo y un lado más amable de lo que aparenta.",
+        "A Touji le importa mucho su familia, aunque no siempre sepa decirlo.",
+        "Touji puede ser impulsivo, pero suele dar la cara por sus amigos."
+    ],
+
+    "kensuke": [
+        "Kensuke sabe muchísimo de asuntos militares y siempre lleva una cámara.",
+        "Kensuke tiene una curiosidad enorme por todo lo relacionado con los EVA.",
+        "Si hay una operación, Kensuke probablemente querrá saber cada detalle."
     ]
 }
 
@@ -417,6 +523,11 @@ def detectar_tema(texto):
     if personaje:
         return elegir(PERSONAJES[personaje])
 
+    tema = detectar_contexto(texto)
+
+    if tema in RESPUESTAS_MISATO:
+        return elegir(RESPUESTAS_MISATO[tema])
+
     if coincide_alguna(t, [
         "impacto", "impactos", "instrumentalizacion",
         "complementacion humana", "lcl"
@@ -464,13 +575,47 @@ def detectar_tema(texto):
     if coincide_alguna(t, [
         "cansado", "cansada",
         "estoy triste", "dia dificil",
-        "mal dia"
+        "mal dia", "me siento mal", "tuve un mal dia",
+        "estoy preocupado", "estoy preocupada", "estoy estresado",
+        "estoy estresada"
     ]):
         return elegir([
             "Vaya... ¿quieres contarme qué pasó?",
             "A veces los días se complican. Tómate un respiro.",
             "Te escucho. No tienes que explicarlo todo de golpe.",
-            "Bueno, podemos hablar un rato si te apetece."
+            "Bueno, podemos hablar un rato si te apetece.",
+            "No tienes que resolverlo todo ahora. Vamos paso a paso.",
+            "Lo siento. ¿Quieres desahogarte o prefieres que te distraiga?",
+            "Respira un momento. Estoy aquí para escucharte."
+        ])
+
+    if coincide_alguna(t, [
+        "gracias", "te agradezco", "muy amable"
+    ]):
+        return elegir([
+            "De nada. Para eso estamos.",
+            "No hay de qué. Me alegra haber ayudado.",
+            "Cuando quieras. Ahora me debes un café... es broma.",
+            "Cuenta conmigo. Y no hace falta que rellenes un formulario."
+        ])
+
+    if coincide_alguna(t, [
+        "adios", "hasta luego", "nos vemos", "me voy"
+    ]):
+        return elegir([
+            "¡Nos vemos! Cuídate y vuelve cuando quieras.",
+            "Hasta luego. Intentaré no dejar que NERV se venga abajo.",
+            "¡Cuídate! Y acuérdate de descansar un poco.",
+            "Vuelve pronto; la próxima ronda de café corre por tu cuenta."
+        ])
+
+    if coincide_alguna(t, [
+        "feliz cumpleanos", "felicidades", "es mi cumpleanos"
+    ]):
+        return elegir([
+            "¡Feliz cumpleaños! Hoy tienes permiso oficial para dejar los informes de lado.",
+            "¡Muchas felicidades! Espero que tengas un día estupendo y algo rico para comer.",
+            "¡Felicidades! Que este nuevo año venga con menos alarmas y más buenos momentos."
         ])
 
     if coincide_alguna(t, [
@@ -482,7 +627,9 @@ def detectar_tema(texto):
     if coincide_alguna(t, [
         "gustos", "que te gusta",
         "que prefieres", "comida favorita",
-        "musica favorita"
+        "musica favorita", "pasatiempo", "tiempo libre",
+        "musica", "cancion", "videojuego", "videojuegos",
+        "cerveza", "birra", "cafe"
     ]):
         return elegir(GUSTOS)
 
@@ -497,7 +644,10 @@ RESPUESTAS_MISATO = {
     "gusto": [
         "Me gusta salir, conversar y disfrutar de mi tiempo libre.",
         "El café, las buenas conversaciones y tener un día sin problemas de NERV.",
-        "Me gustan las personas con las que puedo hablar tranquilamente."
+        "Me gustan las personas con las que puedo hablar tranquilamente.",
+        "Una comida rica, una cerveza fría y una tarde sin alarmas suenan bastante bien.",
+        "Me gusta reírme, salir un rato y olvidarme del papeleo.",
+        "También disfruto de las noches tranquilas con una buena película."
     ],
 
     "nombre": [
@@ -527,7 +677,33 @@ RESPUESTAS_MISATO = {
     "comida": [
         "Me gusta disfrutar de una buena comida después de un día complicado.",
         "No soy demasiado exigente cuando tengo hambre.",
-        "Algo rico y sin tener que cocinarlo yo. Eso sería perfecto."
+        "Algo rico y sin tener que cocinarlo yo. Eso sería perfecto.",
+        "Una cena sencilla con buena compañía siempre es una buena idea.",
+        "Después de una misión larga, cualquier comida sabe increíble."
+    ],
+
+    "musica": [
+        "Depende del día: a veces quiero algo tranquilo y otras veces algo que me despierte.",
+        "Me gusta descubrir canciones nuevas. ¿Qué estás escuchando últimamente?",
+        "Una buena canción ayuda a desconectar del trabajo por un rato."
+    ],
+
+    "videojuegos": [
+        "No soy una experta, pero me gustan los juegos que tienen una buena historia.",
+        "Un juego tranquilo suena bien; hoy ya tuve suficiente adrenalina en NERV.",
+        "Depende de mi humor. A veces quiero estrategia y otras solo distraerme."
+    ],
+
+    "descanso": [
+        "Dormir hasta tarde y no escuchar una sola alarma sería un buen comienzo.",
+        "Me tomaría el día libre, saldría a comer y dejaría los informes para mañana.",
+        "Un rato sin responsabilidades, una buena comida y quizá una cerveza fría."
+    ],
+
+    "bebidas": [
+        "El café me ayuda a arrancar; una cerveza fría viene bien para relajarme después.",
+        "Depende de la hora: café durante el turno y algo refrescante al terminar.",
+        "No me hagas elegir entre café y cerveza; cada uno tiene su momento."
     ]
 }
 
@@ -549,6 +725,30 @@ def responder_misato(texto):
 
     if coincide_alguna(t, ["comida favorita", "que comes", "comida te gusta"]):
         return elegir(RESPUESTAS_MISATO["comida"])
+
+    if coincide_alguna(t, [
+        "cerveza favorita", "te gusta la cerveza", "que opinas de la cerveza",
+        "bebida favorita", "que bebes"
+    ]):
+        return elegir(RESPUESTAS_MISATO["bebidas"])
+
+    if coincide_alguna(t, [
+        "que musica escuchas", "que musica te gusta", "musica favorita",
+        "que canciones escuchas"
+    ]):
+        return elegir(RESPUESTAS_MISATO["musica"])
+
+    if coincide_alguna(t, [
+        "videojuego favorito", "que videojuegos te gustan",
+        "te gustan los videojuegos", "que juegos juegas"
+    ]):
+        return elegir(RESPUESTAS_MISATO["videojuegos"])
+
+    if coincide_alguna(t, [
+        "que harias en vacaciones", "que haces en tu tiempo libre",
+        "necesitas descansar", "que harias en un dia libre"
+    ]):
+        return elegir(RESPUESTAS_MISATO["descanso"])
 
     if coincide_alguna(t, [
         "que te gusta", "que prefieres",
@@ -574,15 +774,23 @@ def detectar_contexto(texto):
         ("gendo", ["gendo", "gendou"]),
         ("ritsuko", ["ritsuko", "akagi"]),
         ("kaji", ["kaji", "ryoji"]),
+        ("maya", ["maya", "ibuki"]),
+        ("fuyutsuki", ["fuyutsuki"]),
+        ("penpen", ["penpen", "pen pen"]),
+        ("touji", ["touji", "toji", "suzuhara"]),
+        ("kensuke", ["kensuke", "aida"]),
         ("impactos", ["impacto", "impactos", "instrumentalizacion", "lcl"]),
         ("pilotos", ["piloto", "pilotos", "sincronizacion"]),
         ("angeles", ["angel", "angeles", "apostol", "apostoles"]),
         ("nerv", ["nerv", "geofront"]),
         ("eva", ["evangelion", "eva", "unidad", "campo at"]),
         ("trabajo", ["trabajo", "comandante"]),
-        ("gustos", ["gusta", "prefieres", "favorito"]),
+        ("bebidas", ["cerveza", "birra", "cafe", "café", "bebida"]),
+        ("musica", ["musica", "cancion", "canciones"]),
+        ("videojuegos", ["videojuego", "videojuegos", "juego favorito"]),
+        ("descanso", ["vacaciones", "dia libre", "descansar"]),
         ("comida", ["comida", "comer"]),
-        ("musica", ["musica", "cancion"])
+        ("gustos", ["gusta", "prefieres", "favorito", "pasatiempo"])
     ]
 
     for tema, palabras in temas:
@@ -627,20 +835,11 @@ def responder_pregunta(texto, canal_id):
         ]):
             tema = tema_anterior
 
-    if tema == "shinji":
-        return elegir(PERSONAJES["shinji"])
-
-    if tema == "asuka":
-        return elegir(PERSONAJES["asuka"])
-
-    if tema == "rei":
-        return elegir(PERSONAJES["rei"])
-
-    if tema == "kaworu":
-        return elegir(PERSONAJES["kaworu"])
-
-    if tema in ("gendo", "ritsuko", "kaji"):
+    if tema in PERSONAJES:
         return elegir(PERSONAJES[tema])
+
+    if tema in RESPUESTAS_MISATO:
+        return elegir(RESPUESTAS_MISATO[tema])
 
     if tema == "impactos":
         return elegir(INFORMACION_IMPACTOS)
@@ -797,7 +996,9 @@ async def ayuda(ctx):
             "`!misato ¿dónde trabajas?` · `!misato ¿cómo estás?`\n"
             "`!misato ¿qué te gusta?` · `!misato ¿qué opinas de Shinji?`\n"
             "También puedes preguntar por Asuka, Rei, Kaworu, Gendo, Ritsuko, "
-            "Kaji, NERV, los EVA, los pilotos, los Ángeles o los Impactos."
+            "Kaji, Maya, Fuyutsuki, Pen Pen, Touji, Kensuke, NERV, los EVA, "
+            "los pilotos, los Ángeles o los Impactos. También habla de música, "
+            "videojuegos, comida, café, cerveza, descanso y días difíciles."
         ),
         inline=False
     )
@@ -805,9 +1006,10 @@ async def ayuda(ctx):
     embed.add_field(
         name="Temas que reconoce",
         value=(
-            "Shinji, Asuka, Rei, Kaworu\n"
-            "Evangelion, EVA, pilotos, Ángeles, Impacto\n"
-            "NERV, Gendo, Ritsuko, Kaji, café"
+            "Shinji, Asuka, Rei, Kaworu, Gendo, Ritsuko, Kaji\n"
+            "Maya, Fuyutsuki, Pen Pen, Touji, Kensuke\n"
+            "Evangelion, EVA, pilotos, Ángeles, Impactos, NERV\n"
+            "Música, videojuegos, comida, café, cerveza y vacaciones"
         ),
         inline=False
     )
@@ -911,7 +1113,12 @@ PREGUNTAS_SI_NO_MISATO = [
     "¿Has visto la serie original de Evangelion?",
     "¿Te cae bien Shinji?",
     "¿Crees que NERV necesita mejores vacaciones?",
-    "¿Te gustaría que te cuente una broma?"
+    "¿Te gustaría que te cuente una broma?",
+    "¿Te gusta escuchar música mientras descansas?",
+    "¿Preferirías una tarde de películas a una noche de trabajo?",
+    "¿Te animarías a visitar Tokyo-3 si fuera seguro?",
+    "¿Te gustan los planes improvisados?",
+    "¿Te vendría bien tomarte un descanso hoy?"
 ]
 
 
@@ -1054,6 +1261,30 @@ RESPUESTAS_ROL = [
             "Sí, me gusta la cerveza; especialmente para relajarme después de un día largo.",
             "Una cerveza, algo rico para comer y nada de informes por un rato. Ese es un buen plan."
         ]
+    ),
+    (
+        ["musica", "cancion", "que escuchas"],
+        [
+            "Hoy pondría algo tranquilo para olvidarme un rato de los informes.",
+            "Depende del humor: algo animado para salir y algo suave para descansar.",
+            "Recomiéndame una canción; siempre viene bien descubrir música nueva."
+        ]
+    ),
+    (
+        ["videojuego", "videojuegos", "jugar"],
+        [
+            "Un juego de estrategia suena bien, siempre que no tenga que dirigir otra operación.",
+            "Prefiero algo con una buena historia y sin alarmas cada cinco minutos.",
+            "Podría jugar un rato para despejarme. ¿Tú qué me recomiendas?"
+        ]
+    ),
+    (
+        ["triste", "dia dificil", "mal dia", "estresado", "estresada"],
+        [
+            "Lo siento. Si quieres hablar, te escucho sin juzgar.",
+            "A veces solo hace falta parar un momento y respirar. No tienes que cargar con todo a solas.",
+            "¿Quieres contarme qué pasó o prefieres que intentemos distraerte un rato?"
+        ]
     )
 ]
 
@@ -1076,7 +1307,8 @@ async def rol(ctx, *, texto=None):
         await ctx.send(
             "Interacciones de rol: `!rol te amo`, `!rol abrázame`, "
             "`!rol ¿cómo estás?`, `!rol ¿qué te gusta?` o "
-            "`!rol ¿qué estás haciendo?`."
+            "`!rol ¿qué música escuchas?`, `!rol ¿qué videojuego te gusta?` "
+            "o `!rol ¿qué estás haciendo?`."
         )
         return
 
@@ -1257,7 +1489,11 @@ def elegir_respuesta_espontanea():
         (GUSTOS, 2),
         (PREGUNTAS_MISATO, 3),
         (INFORMACION_NERV, 1),
-        (INFORMACION_EVA, 1)
+        (INFORMACION_EVA, 1),
+        (INFORMACION_ANGELES, 1),
+        (INFORMACION_PILOTOS, 1),
+        (INFORMACION_IMPACTOS, 1),
+        ([frase for respuestas in PERSONAJES.values() for frase in respuestas], 1)
     ]
 
     lista = []
