@@ -725,6 +725,47 @@ async def on_ready():
         charla_espontanea.start()
 
 
+REACCIONES_COMANDOS = {
+    "ayuda": "📖",
+    "hola": "👋",
+    "misato": "💬",
+    "broma": "😂",
+    "gustos": "☕",
+    "pregunta": "🤔",
+    "respuesta": "✅",
+    "que": "✨",
+    "rol": "💞",
+    "beso": "😊",
+    "nerv": "🚨",
+    "evangelion": "✨",
+    "eva": "🤖",
+    "personajes": "🎭",
+    "shinji": "🧑",
+    "asuka": "🔥",
+    "rei": "❄️",
+    "limpiar": "🧹",
+    "kick": "👢",
+    "ban": "🔨"
+}
+
+
+@bot.event
+async def on_command_completion(ctx):
+    emoji = REACCIONES_COMANDOS.get(ctx.command.name)
+
+    if emoji is None:
+        return
+
+    try:
+        await ctx.message.add_reaction(emoji)
+    except (discord.Forbidden, discord.HTTPException) as error:
+        logger.warning(
+            "No pude reaccionar al comando !%s: %s",
+            ctx.command.name,
+            error
+        )
+
+
 @bot.command(name="ayuda", aliases=["help"])
 async def ayuda(ctx):
     embed = discord.Embed(
@@ -743,7 +784,8 @@ async def ayuda(ctx):
             "`!pregunta` — Te hago una pregunta de sí/no\n"
             "`!respuesta sí/no` — Responde a mi última pregunta\n"
             "`!rol` — Ver interacciones de rol; usa `!rol [texto]` para hablar\n"
-            "`!beso` — Dale un beso en la mejilla a Misato"
+            "`!beso` — Dale un beso en la mejilla a Misato\n"
+            "Misato reacciona al comando con un emoji según lo que le pidas."
         ),
         inline=False
     )
