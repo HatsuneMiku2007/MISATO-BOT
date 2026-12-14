@@ -1028,6 +1028,16 @@ def es_mensaje_para_misato(texto):
     return coincide_alguna(texto, activadores)
 
 
+def es_mencion_a_misato(message):
+    if bot.user is None:
+        return False
+
+    return (
+        bot.user.id in message.raw_mentions
+        or any(mention.id == bot.user.id for mention in message.mentions)
+    )
+
+
 async def es_respuesta_a_misato(message):
     referencia = message.reference
 
@@ -1099,9 +1109,12 @@ async def on_message(message):
     ahora = time.time()
     ultimo = cooldown_respuestas.get(message.channel.id, 0)
 
-    mencionada = bot.user in message.mentions
+    mencionada = es_mencion_a_misato(message)
     llamada = es_mensaje_para_misato(t)
     dirigido = mencionada or llamada or respuesta_a_misato
+
+    if mencionada:
+        logger.info("Mención de Misato recibida en canal %s", message.channel.id)
 
     if ahora - ultimo < 12 and not dirigido:
         return
