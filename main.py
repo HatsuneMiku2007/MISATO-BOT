@@ -7,6 +7,7 @@ import logging
 import time
 import json
 import re
+import difflib
 import unicodedata
 
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -41,6 +42,7 @@ ultimo_canal_activo = {}
 ultimo_mensaje_espontaneo = {}
 
 contexto_canal = {}
+preguntas_pendientes = {}
 
 contador_humor = 0
 limite_humor = random.randint(25, 45)
@@ -737,8 +739,21 @@ async def ayuda(ctx):
             "`!hola` — Saludo\n"
             "`!broma` — Una de mis bromas\n"
             "`!gustos` — Mis preferencias\n"
-            "`!pregunta [texto]` — Pregunta algo o recibe una pregunta\n"
+            "`!pregunta` — Te hago una pregunta de sí/no\n"
+            "`!respuesta sí/no` — Responde a mi última pregunta\n"
             "`!rol` — Ver interacciones de rol; usa `!rol [texto]` para hablar"
+        ),
+        inline=False
+    )
+
+    embed.add_field(
+        name="Preguntas para Misato",
+        value=(
+            "`!misato ¿cómo te llamas?` · `!misato ¿qué edad tienes?`\n"
+            "`!misato ¿dónde trabajas?` · `!misato ¿cómo estás?`\n"
+            "`!misato ¿qué te gusta?` · `!misato ¿qué opinas de Shinji?`\n"
+            "También puedes preguntar por Asuka, Rei, Kaworu, Gendo, Ritsuko, "
+            "Kaji, NERV, los EVA, los pilotos, los Ángeles o los Impactos."
         ),
         inline=False
     )
@@ -822,7 +837,10 @@ async def gustos(ctx):
 @bot.command(name="pregunta")
 async def pregunta(ctx, *, texto=None):
     if not texto:
-        await ctx.send(adaptar_respuesta(elegir(PREGUNTAS_MISATO)))
+        pregunta_texto = elegir(PREGUNTAS_SI_NO_MISATO)
+        clave = (ctx.guild.id if ctx.guild else 0, ctx.channel.id, ctx.author.id)
+        preguntas_pendientes[clave] = pregunta_texto
+        await ctx.send(f"{pregunta_texto}\nResponde con `!respuesta sí` o `!respuesta no`.")
         return
 
     respuesta = responder_misato(texto) or responder_pregunta(
@@ -837,6 +855,87 @@ async def pregunta(ctx, *, texto=None):
         respuesta = "No entendí bien la pregunta. Prueba con `!misato [tu pregunta]`."
 
     await ctx.send(adaptar_respuesta(respuesta))
+
+
+PREGUNTAS_SI_NO_MISATO = [
+    "¿Te gusta Evangelion?",
+    "¿Te gusta el café?",
+    "¿Te gustan los días tranquilos?",
+    "¿Te gusta salir en tu tiempo libre?",
+    "¿Te gustan las películas de anime?",
+    "¿Te gustaría pasar un día sin preocupaciones?",
+    "¿Has visto la serie original de Evangelion?",
+    "¿Te cae bien Shinji?",
+    "¿Crees que NERV necesita mejores vacaciones?",
+    "¿Te gustaría que te cuente una broma?"
+]
+
+
+@bot.command(name="respuesta")
+async def respuesta(ctx, *, texto=None):
+    if not texto:
+        await ctx.send("Responde a mi última pregunta con `!respuesta sí` o `!respuesta no`.")
+        return
+
+    respuesta_usuario = normalizar(texto).strip(" .,!¡¿?")
+    clave = (ctx.guild.id if ctx.guild else 0, ctx.channel.id, ctx.author.id)
+    pregunta_pendiente = preguntas_pendientes.get(clave)
+
+    afirmaciones = {"si", "claro", "sip", "sí"}
+    negaciones = {"no", "nop", "para nada"}
+
+    if respuesta_usuario not in afirmaciones | negaciones:
+        await ctx.send("Solo entendí `sí` o `no`. Prueba con `!respuesta sí` o `!respuesta no`.")
+        return
+
+    if pregunta_pendiente is None:
+        await ctx.send("Todavía no te hice una pregunta. Usa `!pregunta` primero.")
+        return
+
+    del preguntas_pendientes[clave]
+    respuesta_afirmativa = respuesta_usuario in afirmaciones
+    if respuesta_afirmativa:
+        comentarios = [
+            "¡Eso está muy bien!",
+            "Me alegra saberlo.",
+            "Buena respuesta. Ya sabía que tenías buen criterio."
+        ]
+    else:
+        comentarios = [
+            "Está bien, cada quien tiene sus gustos.",
+            "Entiendo. No todos tenemos que estar de acuerdo.",
+            "Vaya, lo recordaré para la próxima."
+        ]
+
+    await ctx.send(adaptar_respuesta(elegir(comentarios)))
+
+
+@bot.command(name="que", aliases=["qué"])
+async def easter_egg_bro(ctx, *, texto=None):
+    if not texto:
+        return
+
+    palabras = normalizar(texto).split()
+    objetivo = "significa el bro respeta".split()
+    coincide = any(
+        difflib.SequenceMatcher(
+            None,
+            " ".join(objetivo),
+            " ".join(palabras[inicio:inicio + cantidad])
+        ).ratio() >= 0.72
+        for cantidad in range(max(1, len(objetivo) - 1), len(objetivo) + 2)
+        for inicio in range(max(1, len(palabras) - cantidad + 1))
+    )
+
+    if coincide:
+        await ctx.send(
+            "Wizyfn30hz: ¿Qué significa el bro respeta? "
+            "Hermanos, ya me tienen cansado. "
+            "Ustedes lo usan como burla, pero a mí sí me afecta: tengo "
+            "sentimientos y se me quiebra la voz. El bro respeta no es un "
+            "juego, hermanos. La otra vez mi abuela me dijo “bro respeta” "
+            "y me quedé pensando en eso toda la tarde."
+        )
 
 
 RESPUESTAS_ROL = [
