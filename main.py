@@ -1099,12 +1099,12 @@ async def on_message(message):
     ahora = time.time()
     ultimo = cooldown_respuestas.get(message.channel.id, 0)
 
-    if ahora - ultimo < 12:
-        return
-
     mencionada = bot.user in message.mentions
     llamada = es_mensaje_para_misato(t)
     dirigido = mencionada or llamada or respuesta_a_misato
+
+    if ahora - ultimo < 12 and not dirigido:
+        return
 
     # Preguntas sobre Misato
     respuesta_misato = responder_misato(texto)
