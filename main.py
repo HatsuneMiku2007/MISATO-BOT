@@ -9,6 +9,7 @@ import json
 import re
 import difflib
 import unicodedata
+from pathlib import Path
 
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -23,6 +24,8 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 OWNER_ID = int(os.getenv("OWNER_ID", "0"))
 
 ARCHIVO_ESTADO = "misato_estado.json"
+INTERVALO_CHARLA_MINUTOS = 15
+DIRECTORIO_REACCIONES = Path(__file__).parent / "assets" / "reacciones"
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("MisatoNERV")
@@ -671,7 +674,9 @@ RESPUESTAS_MISATO = {
     "estado": [
         "Estoy bien. Un poco ocupada, pero nada nuevo.",
         "Más o menos. Necesitaría unas vacaciones.",
-        "Todo tranquilo por ahora. Crucemos los dedos."
+        "Todo tranquilo por ahora. Crucemos los dedos.",
+        "Hoy no estoy muy bien, pero gracias por preguntar.",
+        "He tenido días mejores. Quizá un café ayude."
     ],
 
     "comida": [
@@ -706,6 +711,43 @@ RESPUESTAS_MISATO = {
         "No me hagas elegir entre café y cerveza; cada uno tiene su momento."
     ]
 }
+
+
+def tipo_reaccion_estado(respuesta):
+    texto = normalizar(respuesta)
+
+    if coincide_alguna(texto, ["mas o menos", "necesitaria unas vacaciones"]):
+        return "mas_o_menos"
+
+    if coincide_alguna(texto, ["no estoy muy bien", "he tenido dias mejores"]):
+        return "mal"
+
+    if coincide_alguna(texto, ["estoy bien", "todo tranquilo"]):
+        return "bien"
+
+    return None
+
+
+async def enviar_respuesta(ctx, respuesta):
+    contenido = adaptar_respuesta(respuesta)
+    tipo_reaccion = tipo_reaccion_estado(respuesta)
+    imagen = None
+
+    if tipo_reaccion:
+        imagen = next(
+            (
+                DIRECTORIO_REACCIONES / f"{tipo_reaccion}{extension}"
+                for extension in (".png", ".jpg", ".jpeg")
+                if (DIRECTORIO_REACCIONES / f"{tipo_reaccion}{extension}").is_file()
+            ),
+            None
+        )
+
+    if imagen:
+        await ctx.send(contenido, file=discord.File(imagen))
+        return
+
+    await ctx.send(contenido)
 
 
 def responder_misato(texto):
@@ -1067,7 +1109,7 @@ async def misato(ctx, *, texto=None):
             "NERV, pilotos, Ángeles, Impactos o Evangelion."
         )
 
-    await ctx.send(adaptar_respuesta(respuesta))
+    await enviar_respuesta(ctx, respuesta)
 
 
 @bot.command(name="broma")
@@ -1100,7 +1142,7 @@ async def pregunta(ctx, *, texto=None):
     if respuesta is None:
         respuesta = "No entendí bien la pregunta. Prueba con `!misato [tu pregunta]`."
 
-    await ctx.send(adaptar_respuesta(respuesta))
+    await enviar_respuesta(ctx, respuesta)
 
 
 PREGUNTAS_SI_NO_MISATO = [
@@ -1312,7 +1354,7 @@ async def rol(ctx, *, texto=None):
         )
         return
 
-    await ctx.send(adaptar_respuesta(responder_rol(texto)))
+    await enviar_respuesta(ctx, responder_rol(texto))
 
 
 @bot.command(name="beso")
@@ -1481,8 +1523,21 @@ async def on_member_join(member):
 # CONVERSACION ESPONTANEA
 # =========================================================
 
+MENSAJES_ESPONTANEOS = [
+    "¿Hay alguien activo por aquí? No quiero hablarle al mobiliario.",
+    "¡Hola! ¿Cómo va todo por aquí?",
+    "Sigo de guardia. ¿Alguien necesita algo?",
+    "¿Todo tranquilo? Eso en NERV siempre me preocupa un poco.",
+    "Vengo a comprobar que nadie esté planeando una misión sin avisarme.",
+    "¿Alguien quiere charlar? Prometo no sacar el papeleo... por ahora.",
+    "¡Buenas! Me tomé un descanso y pasé a saludar.",
+    "¿Qué cuentan? Espero que algo más interesante que mis informes."
+]
+
+
 def elegir_respuesta_espontanea():
     grupos = [
+        (MENSAJES_ESPONTANEOS, 3),
         (SALUDOS, 1),
         (BROMAS, 3),
         (COMENTARIOS, 3),
@@ -1504,15 +1559,16 @@ def elegir_respuesta_espontanea():
     return adaptar_respuesta(elegir(lista))
 
 
-@tasks.loop(minutes=60)
+@tasks.loop(minutes=INTERVALO_CHARLA_MINUTOS)
 async def charla_espontanea():
     ahora = time.time()
+    intervalo_segundos = INTERVALO_CHARLA_MINUTOS * 60
 
     candidatos = [
         canal_id
         for canal_id, ultima in ultimo_canal_activo.items()
-        if ahora - ultima < 3600
-        and ahora - ultimo_mensaje_espontaneo.get(canal_id, 0) >= 3600
+        if ahora - ultima < intervalo_segundos
+        and ahora - ultimo_mensaje_espontaneo.get(canal_id, 0) >= intervalo_segundos
     ]
 
     if not candidatos:
