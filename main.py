@@ -742,7 +742,8 @@ async def ayuda(ctx):
             "`!gustos` — Mis preferencias\n"
             "`!pregunta` — Te hago una pregunta de sí/no\n"
             "`!respuesta sí/no` — Responde a mi última pregunta\n"
-            "`!rol` — Ver interacciones de rol; usa `!rol [texto]` para hablar"
+            "`!rol` — Ver interacciones de rol; usa `!rol [texto]` para hablar\n"
+            "`!beso` — Dale un beso en la mejilla a Misato"
         ),
         inline=False
     )
@@ -965,11 +966,11 @@ RESPUESTAS_ROL = [
         ]
     ),
     (
-        ["beso", "besame"],
+        ["beso", "besame", "beso en la mejilla"],
         [
-            "¡Eh, no te aceleres! *Sonríe con picardía.*",
-            "Te mando un beso en la mejilla. No digas que no soy amable.",
-            "Mmm... quizá primero invítame a un café."
+            "*Se sonroja y sonríe tímidamente.* Ay... no me lo esperaba.",
+            "*Misato se sonroja un poco.* Gracias, fue muy dulce de tu parte.",
+            "*Se toca la mejilla, sonrojada.* Bueno... quizá sí me gustó."
         ]
     ),
     (
@@ -1038,6 +1039,15 @@ async def rol(ctx, *, texto=None):
         return
 
     await ctx.send(adaptar_respuesta(responder_rol(texto)))
+
+
+@bot.command(name="beso")
+async def beso(ctx):
+    await ctx.send(adaptar_respuesta(elegir([
+        "*Misato se sonroja cuando le das un beso en la mejilla.* Ay... no me lo esperaba.",
+        "*Se lleva una mano a la mejilla, sonrojada.* Gracias, fue muy dulce.",
+        "*Misato se sonroja y sonríe tímidamente.* Bueno... quizá sí me gustó."
+    ])))
 
 
 @bot.command(name="nerv")
