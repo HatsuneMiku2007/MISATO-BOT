@@ -596,6 +596,18 @@ def responder_pregunta(texto, canal_id):
     if respuesta:
         return respuesta
 
+    if coincide_alguna(t, [
+        "hola",
+        "buenas",
+        "buenos dias",
+        "buenas tardes",
+        "buenas noches",
+        "que tal",
+        "como estas",
+        "como va todo"
+    ]):
+        return elegir(SALUDOS)
+
     tema = detectar_contexto(texto)
 
     if tema:
@@ -1142,6 +1154,9 @@ async def on_message(message):
             texto,
             message.channel.id
         )
+
+        if respuesta is None:
+            respuesta = detectar_tema(texto)
 
         if respuesta is None:
             respuesta = elegir(COMENTARIOS + BROMAS)
