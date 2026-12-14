@@ -235,6 +235,7 @@ GUSTOS = [
     "Prefiero los días tranquilos, aunque parece que nunca tengo demasiados.",
     "Me gusta bromear. No todo puede ser trabajo y responsabilidades.",
     "El café es bastante importante en mi vida.",
+    "Una cerveza fría después de un día agotador tampoco viene nada mal.",
     "Disfruto pasar tiempo con las personas en las que confío.",
     "No soy precisamente una persona madrugadora.",
     "Me gusta tener las cosas bajo control. Aunque no siempre lo consigo.",
@@ -1001,6 +1002,14 @@ RESPUESTAS_ROL = [
             "¡Buena idea! Después de un día largo, cualquier comida sabe mejor.",
             "Algo rico y sin tener que cocinarlo yo. ¿Qué se te antoja?",
             "Primero café... aunque admito que también me dio hambre."
+        ]
+    ),
+    (
+        ["cerveza", "birra", "bebida favorita"],
+        [
+            "Una cerveza fría después del trabajo siempre se disfruta.",
+            "Sí, me gusta la cerveza; especialmente para relajarme después de un día largo.",
+            "Una cerveza, algo rico para comer y nada de informes por un rato. Ese es un buen plan."
         ]
     )
 ]
