@@ -269,7 +269,12 @@ GUSTOS = [
     "Me gusta reírme; no todo tiene que ser una operación de NERV.",
     "Disfruto descubrir música nueva y compartir recomendaciones.",
     "Me gusta la gente que sabe escuchar y también sabe bromear.",
-    "Los planes sencillos suelen ser los mejores: comida, charla y descanso."
+    "Los planes sencillos suelen ser los mejores: comida, charla y descanso.",
+    "Mi combinación ideal es una cena rica, buena compañía y que nadie mencione los informes.",
+    "Puedo pasarme horas hablando de una buena serie, siempre que haya algo para picar.",
+    "Me gusta improvisar un plan, aunque luego finja que lo tenía organizado desde el principio.",
+    "Un día libre de verdad incluye dormir un poco más y no contestar el teléfono de NERV.",
+    "Me encanta reírme con mis amigos; con ellos hasta un día caótico se hace llevadero."
 ]
 
 PREGUNTAS_MISATO = [
@@ -292,7 +297,16 @@ PREGUNTAS_MISATO = [
     "¿Te gustan los videojuegos de historia o los competitivos?",
     "¿Qué harías primero si NERV te diera un día libre?",
     "¿Qué personaje de Evangelion te gustaría conocer?",
-    "¿Cuál es tu recuerdo favorito de una tarde tranquila?"
+    "¿Cuál es tu recuerdo favorito de una tarde tranquila?",
+    "Y ahora, pregunta importante: ¿qué estamos haciendo por aquí?",
+    "¿Qué plan improvisado te ha salido mejor de lo esperado?",
+    "Si te invito a comer, ¿qué lugar eliges?",
+    "¿Cuál es esa canción que siempre te sabes aunque no quieras admitirlo?",
+    "¿Qué te hace reír incluso cuando tienes un día pesado?",
+    "¿Eres de responder rápido los mensajes o de acordarte tres horas después?",
+    "¿Qué harías si te regalaran un día libre sin ninguna responsabilidad?",
+    "¿Qué comida pedirías ahora mismo si yo invito?",
+    "¿Quién del grupo sobreviviría mejor a una guardia de NERV y por qué?"
 ]
 
 # =========================================================
@@ -652,7 +666,12 @@ RESPUESTAS_MISATO = {
         "Me gustan las personas con las que puedo hablar tranquilamente.",
         "Una comida rica, una cerveza fría y una tarde sin alarmas suenan bastante bien.",
         "Me gusta reírme, salir un rato y olvidarme del papeleo.",
-        "También disfruto de las noches tranquilas con una buena película."
+        "También disfruto de las noches tranquilas con una buena película.",
+        "Si tengo el día libre, probablemente salga a comer algo rico y después vea qué pasa.",
+        "Me gusta bromear con la gente de confianza. No todo puede ser órdenes y reuniones.",
+        "Un rato con Pen Pen, algo de comida y cero alarmas: ese sí es un buen plan.",
+        "Me encantan los planes espontáneos, siempre que no terminen en otra emergencia.",
+        "Disfruto las conversaciones en las que uno puede reírse y también hablar en serio."
     ],
 
     "nombre": [
@@ -686,7 +705,10 @@ RESPUESTAS_MISATO = {
         "No soy demasiado exigente cuando tengo hambre.",
         "Algo rico y sin tener que cocinarlo yo. Eso sería perfecto.",
         "Una cena sencilla con buena compañía siempre es una buena idea.",
-        "Después de una misión larga, cualquier comida sabe increíble."
+        "Después de una misión larga, cualquier comida sabe increíble.",
+        "Si hay una buena cena y nadie me pide llenar un informe, ya me convencieron.",
+        "Me gustan las comidas caseras, aunque tampoco le hago el feo a pedir algo rico.",
+        "Después de una guardia larga, hasta el almuerzo más sencillo parece un banquete."
     ],
 
     "musica": [
@@ -704,13 +726,19 @@ RESPUESTAS_MISATO = {
     "descanso": [
         "Dormir hasta tarde y no escuchar una sola alarma sería un buen comienzo.",
         "Me tomaría el día libre, saldría a comer y dejaría los informes para mañana.",
-        "Un rato sin responsabilidades, una buena comida y quizá una cerveza fría."
+        "Un rato sin responsabilidades, una buena comida y quizá una cerveza fría.",
+        "Apagaría el teléfono, buscaría algo rico para comer y fingiría que no existe el papeleo.",
+        "Una película, una cena tranquila y una noche sin que nadie diga 'comandante'.",
+        "Me escaparía un rato de Tokyo-3. Nada dramático: solo aire fresco y descanso."
     ],
 
     "bebidas": [
         "El café me ayuda a arrancar; una cerveza fría viene bien para relajarme después.",
         "Depende de la hora: café durante el turno y algo refrescante al terminar.",
-        "No me hagas elegir entre café y cerveza; cada uno tiene su momento."
+        "No me hagas elegir entre café y cerveza; cada uno tiene su momento.",
+        "Si hablamos de mi favorita para relajarme, una cerveza fría después del trabajo gana.",
+        "Café para sobrevivir a la mañana; cerveza para celebrar que terminó el turno.",
+        "Una cerveza fría, algo para picar y buena compañía. No necesito un plan más complicado."
     ]
 }
 
@@ -1486,35 +1514,57 @@ RESPUESTAS_ROL = [
         ]
     ),
     (
-        ["beso", "besame", "beso en la mejilla"],
+        ["beso", "besame", "beso en la mejilla", "te doy un beso"],
         [
             "*Se sonroja y sonríe tímidamente.* Ay... no me lo esperaba.",
             "*Misato se sonroja un poco.* Gracias, fue muy dulce de tu parte.",
-            "*Se toca la mejilla, sonrojada.* Bueno... quizá sí me gustó."
+            "*Se toca la mejilla, sonrojada.* Bueno... quizá sí me gustó.",
+            "*Se queda un segundo sorprendida y luego se ríe.* Vaya, qué confianza. Te lo devuelvo en la mejilla.",
+            "*Misato se pone colorada y mira hacia otro lado.* No hagas que me acostumbre a estas sorpresas.",
+            "*Acepta el beso con una sonrisa cálida.* Gracias. Justo necesitaba un gesto bonito hoy.",
+            "*Le da un golpecito juguetón en el hombro.* ¡Eso no estaba en el plan! ...Aunque no me quejo.",
+            "*Se ríe, todavía un poco sonrojada.* Bueno, ahora me debes una cena por dejarme sin palabras."
         ]
     ),
     (
-        ["como estas", "estas bien", "que tal estas"],
+        ["como estas", "estas bien", "que tal estas", "que tal vas"],
         [
             "Estoy bien, gracias por preguntar. Un poco cansada, pero bien.",
             "Más o menos; un café y una conversación me vendrían bien.",
-            "Todo tranquilo por ahora. ¿Y tú, cómo estás?"
+            "Todo tranquilo por ahora. ¿Y tú, cómo estás?",
+            "Bastante bien ahora que tengo una excusa para hacer una pausa. ¿Tú qué tal?",
+            "He tenido días más fáciles, pero ya sabes: café, paciencia y seguimos.",
+            "No me puedo quejar... bueno, sí podría, pero prometí no empezar con los informes."
         ]
     ),
     (
-        ["que te gusta", "que te encanta", "tus gustos", "que prefieres"],
+        ["que estamos haciendo", "que hacemos ahora", "que plan tenemos"],
+        [
+            "Por ahora estamos charlando, y la verdad es mejor que otra reunión de NERV. ¿Qué te gustaría hacer?",
+            "Buena pregunta. Yo voto por comer algo rico y dejar los informes para mañana. ¿Te sumas?",
+            "Estoy esperando a que alguien proponga un plan decente. ¿Tú qué tienes en mente?",
+            "Podríamos hablar un rato, buscar música o planear una salida. Hoy mando yo: nada de papeleo."
+        ]
+    ),
+    (
+        ["que te gusta", "que te encanta", "tus gustos", "que prefieres", "que te gusta hacer"],
         [
             "Me gusta el café, conversar y disfrutar de un día sin emergencias.",
             "Una buena comida, las personas de confianza y un rato libre. En ese orden.",
-            "Me gusta salir, bromear y olvidarme un poco del papeleo de NERV."
+            "Me gusta salir, bromear y olvidarme un poco del papeleo de NERV.",
+            "Disfruto comer algo rico, escuchar música y hacer planes sobre la marcha.",
+            "Me gusta pasar tiempo con la gente que quiero y reírme de cualquier tontería.",
+            "Si tengo tiempo libre, prefiero salir un rato antes que quedarme mirando informes."
         ]
     ),
     (
-        ["que haces", "que estas haciendo", "en que andas"],
+        ["que haces", "que estas haciendo", "en que andas", "que estamos haciendo"],
         [
             "Intento ponerme al día con unos informes. Preferiría estar tomando café.",
             "Ahora mismo charlo contigo. Es mejor que otra reunión de NERV.",
-            "Descansando un momento antes de que aparezca otro problema."
+            "Descansando un momento antes de que aparezca otro problema.",
+            "Buena pregunta. Yo estoy haciendo tiempo para no volver a los informes. ¿Tú qué haces?",
+            "Estamos charlando, y de momento es el plan más razonable del día."
         ]
     ),
     (
@@ -1526,11 +1576,14 @@ RESPUESTAS_ROL = [
         ]
     ),
     (
-        ["cerveza", "birra", "bebida favorita"],
+        ["cerveza", "birra", "bebida favorita", "que bebes", "que tomas"],
         [
             "Una cerveza fría después del trabajo siempre se disfruta.",
             "Sí, me gusta la cerveza; especialmente para relajarme después de un día largo.",
-            "Una cerveza, algo rico para comer y nada de informes por un rato. Ese es un buen plan."
+            "Una cerveza, algo rico para comer y nada de informes por un rato. Ese es un buen plan.",
+            "La cerveza es mi favorita para relajarme; el café, mi compañera de turno.",
+            "Si invitas tú, acepto una cerveza fría. Pero no intentes ponerla en el presupuesto de NERV.",
+            "Una cerveza con buena conversación y ya me convenciste de quedarme un rato."
         ]
     ),
     (
@@ -1547,6 +1600,22 @@ RESPUESTAS_ROL = [
             "Un juego de estrategia suena bien, siempre que no tenga que dirigir otra operación.",
             "Prefiero algo con una buena historia y sin alarmas cada cinco minutos.",
             "Podría jugar un rato para despejarme. ¿Tú qué me recomiendas?"
+        ]
+    ),
+    (
+        ["pelicula", "peliculas", "cine", "serie"],
+        [
+            "Me gustan las películas que te dejan pensando, pero hoy acepto una comedia sin complicaciones.",
+            "Una noche de película suena bien. Yo llevo algo para picar; tú eliges qué vemos.",
+            "Depende del humor: acción si necesito despertarme y algo tranquilo si vengo de una guardia."
+        ]
+    ),
+    (
+        ["vacaciones", "dia libre", "tiempo libre"],
+        [
+            "Dormir sin alarma, comer algo rico y no escuchar la palabra 'emergencia'. Ese sería el comienzo.",
+            "Me escaparía unos días, aunque Pen Pen tendría que aprobar el itinerario.",
+            "Un día libre de verdad: salir a comer, dar una vuelta y dejar los informes para mañana."
         ]
     ),
     (
@@ -1654,9 +1723,9 @@ async def rol(ctx, *, texto=None):
             "Interacciones de rol: `!rol te amo`, `!rol abrázame`, "
             "`!rol ¿cómo estás?`, `!rol ¿qué te gusta?` o "
             "`!rol ¿qué música escuchas?`, `!rol ¿qué videojuego te gusta?`, "
-            "`!rol ¿qué opinas de Evangelion?`, `!rol estoy aburrido` o "
-            "`!rol ¿cómo fue tu día?`. También puedes mencionarme en el canal "
-            "para conversar."
+            "`!rol ¿qué opinas de Evangelion?`, `!rol ¿cuál es tu bebida favorita?`, "
+            "`!rol estoy aburrido`, `!rol ¿cómo fue tu día?` o `!rol dame un beso`. "
+            "También puedes mencionarme en el canal para conversar."
         )
         return
 
@@ -1668,7 +1737,12 @@ async def beso(ctx):
     await ctx.send(adaptar_respuesta(elegir([
         "*Misato se sonroja cuando le das un beso en la mejilla.* Ay... no me lo esperaba.",
         "*Se lleva una mano a la mejilla, sonrojada.* Gracias, fue muy dulce.",
-        "*Misato se sonroja y sonríe tímidamente.* Bueno... quizá sí me gustó."
+        "*Misato se sonroja y sonríe tímidamente.* Bueno... quizá sí me gustó.",
+        "*Se queda sorprendida y luego se ríe.* Vaya, qué confianza. Te lo devuelvo en la mejilla.",
+        "*Misato se pone colorada y mira hacia otro lado.* No hagas que me acostumbre a estas sorpresas.",
+        "*Acepta el beso con una sonrisa cálida.* Gracias. Justo necesitaba un gesto bonito hoy.",
+        "*Le da un golpecito juguetón en el hombro.* ¡Eso no estaba en el plan! ...Aunque no me quejo.",
+        "*Se ríe, todavía un poco sonrojada.* Bueno, ahora me debes una cena por dejarme sin palabras."
     ])))
 
 
@@ -1830,25 +1904,29 @@ async def on_member_join(member):
 # =========================================================
 
 MENSAJES_ESPONTANEOS = [
-    "¿Hay alguien activo por aquí? No quiero hablarle al mobiliario.",
-    "¡Hola! ¿Cómo va todo por aquí?",
-    "Sigo de guardia. ¿Alguien necesita algo?",
-    "¿Todo tranquilo? Eso en NERV siempre me preocupa un poco.",
-    "Vengo a comprobar que nadie esté planeando una misión sin avisarme.",
-    "¿Alguien quiere charlar? Prometo no sacar el papeleo... por ahora.",
-    "¡Buenas! Me tomé un descanso y pasé a saludar.",
-    "¿Qué cuentan? Espero que algo más interesante que mis informes."
+    "¿Qué estamos haciendo por aquí? ¿Charlando, planeando algo o evitando responsabilidades?",
+    "A ver, equipo: ¿qué cuentan? Y por favor que no sea otro informe.",
+    "Pregunta importante: si ahora mismo les dieran la tarde libre, ¿qué harían?",
+    "¿Alguien tiene un buen plan para hoy? Yo voto por comer algo rico y olvidarnos un rato de NERV.",
+    "¿Qué música ponemos para sobrevivir al resto del día?",
+    "¿Cómo va todo? ¿Alguna buena noticia, chisme inofensivo o recomendación de comida?",
+    "Me escapé un minuto de los informes. ¿Qué tema interesante me estoy perdiendo?",
+    "¿Qué hacemos: hablamos de Evangelion, buscamos algo para comer o fingimos que trabajamos?",
+    "Estoy de guardia, pero acepto sugerencias para un descanso decente.",
+    "Confiesen: ¿quién de aquí se quedaría dormido primero durante una reunión de NERV?",
+    "¿Qué fue lo mejor de su día hasta ahora? Se aceptan respuestas pequeñas, como encontrar algo rico para comer.",
+    "¿Plan improvisado? Yo pongo la conversación; ustedes eligen la comida."
 ]
 
 
 def elegir_respuesta_espontanea():
     grupos = [
-        (MENSAJES_ESPONTANEOS, 3),
+        (MENSAJES_ESPONTANEOS, 5),
         (SALUDOS, 1),
-        (BROMAS, 3),
-        (COMENTARIOS, 3),
+        (BROMAS, 2),
+        (COMENTARIOS, 2),
         (GUSTOS, 2),
-        (PREGUNTAS_MISATO, 3),
+        (PREGUNTAS_MISATO, 4),
         (INFORMACION_NERV, 1),
         (INFORMACION_EVA, 1),
         (INFORMACION_ANGELES, 1),
@@ -1867,6 +1945,22 @@ def elegir_respuesta_espontanea():
 
 TIEMPO_ENTRE_RESPUESTAS_CONVERSACION = 120
 
+BROMAS_MOLESTOSAS = [
+    "que pesado", "que pesada", "pesao", "pesada", "weon", "weona", "wn",
+    "hueon", "hueona", "aweonao", "aweona", "aweonaos", "wea", "webear",
+    "webiando", "hueveando", "culiao", "culia", "ctm", "conchetumare", "csm",
+    "penca", "fome", "payaso", "payasa", "tonto", "tonta", "idiota",
+    "te pasaste", "se cree", "no sabe nada", "era broma", "es broma",
+    "era talla", "es talla", "puro leseo", "estoy leseando", "broma pesada",
+    "te estoy molestando", "te estoy webiando", "estoy bromeando",
+    "que feo", "pobre de", "no te enojes", "puro webeo", "era puro webeo",
+    "lo estoy molestando", "la estoy molestando", "callate"
+]
+
+
+def detectar_broma_molestosa(texto):
+    return coincide_alguna(texto, BROMAS_MOLESTOSAS)
+
 
 def mensaje_dirigido_a_misato(message):
     if bot.user and bot.user in message.mentions:
@@ -1883,6 +1977,52 @@ def mensaje_dirigido_a_misato(message):
     )
 
 
+def responder_broma_molestosa(message):
+    destinatarios = [
+        miembro for miembro in message.mentions
+        if miembro.id != message.author.id
+        and (bot.user is None or miembro.id != bot.user.id)
+    ]
+    es_broma = detectar_broma_molestosa(message.content)
+
+    if not es_broma and (destinatarios or mensaje_dirigido_a_misato(message)):
+        es_broma = re.search(
+            r"(?:ja){2,}|(?:je){2,}|(?<!\w)(?:xd|lol)(?!\w)",
+            normalizar(message.content)
+        ) is not None
+
+    if not es_broma:
+        return None
+
+    if destinatarios:
+        nombre = destinatarios[0].display_name.replace("@", "＠")
+        return elegir([
+            f"Uy, **{nombre}**, hoy te tocó ser protagonista del chiste. "
+            "Ya, no se pasen... aunque admito que me reí un poquito.",
+            f"Qué pesados con **{nombre}**. Dejen que responda antes de "
+            "asignarle una misión de venganza. Es broma, ¿todo bien?",
+            f"**{nombre}**, si necesitas refuerzos, avisa. En NERV tenemos "
+            "experiencia lidiando con gente difícil.",
+            "Eso sonó a broma de confianza. Igual me voy a quedar vigilando "
+            "que no se les vaya la mano."
+        ])
+
+    if mensaje_dirigido_a_misato(message):
+        return elegir([
+            "¿Así me recibes? Qué pesado/a. Te perdono si me traes un café.",
+            "Oye, qué manera de hablarle a tu comandante... Bueno, hoy te lo dejo pasar.",
+            "¿Me estás molestando a mí? Anotado. Lo recordaré la próxima vez que repartamos tareas.",
+            "Qué pesado/a. Menos mal que me caes bien; si no, te mandaba a revisar informes."
+        ])
+
+    return elegir([
+        "Qué pesados están hoy. Me distraigo un minuto y ya están molestándose.",
+        "Uy, eso tuvo pinta de broma. ¿Me perdí el comienzo o llegué justo al remate?",
+        "Ya, no se me alboroten. Si van a molestarse, al menos invítenme a la conversación.",
+        "Qué ambiente... ¿así se llevan siempre o hoy hay una misión especial de bromas?"
+    ])
+
+
 async def responder_conversacion(message):
     if message.guild is None or message.author.bot:
         return
@@ -1896,7 +2036,9 @@ async def responder_conversacion(message):
     if ahora - ultimo_mensaje_conversacion.get(canal_id, 0) < TIEMPO_ENTRE_RESPUESTAS_CONVERSACION:
         return
 
-    respuesta = buscar_respuesta_rol(message.content)
+    respuesta = responder_broma_molestosa(message)
+    if respuesta is None:
+        respuesta = buscar_respuesta_rol(message.content)
     if respuesta is None:
         respuesta = responder_pregunta(message.content, canal_id)
     if respuesta is None:
