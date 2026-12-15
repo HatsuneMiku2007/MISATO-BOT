@@ -1956,6 +1956,9 @@ BROMAS_MOLESTOSAS = [
     "que feo", "pobre de", "no te enojes", "puro webeo", "era puro webeo",
     "lo estoy molestando", "la estoy molestando", "callate"
 ]
+INSULTOS_CHILENOS_JUGUETONES = [
+    "weona", "aweona", "aweonao", "aweonaos", "weon", "wn", "hueona", "hueon"
+]
 
 
 def detectar_broma_molestosa(texto):
@@ -2005,6 +2008,15 @@ def responder_broma_molestosa(message):
             "experiencia lidiando con gente difícil.",
             "Eso sonó a broma de confianza. Igual me voy a quedar vigilando "
             "que no se les vaya la mano."
+        ])
+
+    if coincide_alguna(message.content, INSULTOS_CHILENOS_JUGUETONES):
+        return elegir([
+            "¿Weona yo? Soy la comandante de NERV; mínimo espera a que termine el café para insultarme.",
+            "¿Aweoná? Mira quién habla... Te dejo pasar una porque me caes bien, pero me debes una cerveza.",
+            "Qué manera de saludar. Si vas a molestarme, trae café y hazlo con un poco más de estilo.",
+            "Anotado. La próxima guardia te toca a ti... Es broma. Más o menos.",
+            "¿Así me dices? Ya, te perdono, pero ahora me cuentas qué necesitas de verdad."
         ])
 
     if mensaje_dirigido_a_misato(message):
