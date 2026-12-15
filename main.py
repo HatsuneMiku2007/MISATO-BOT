@@ -2012,6 +2012,10 @@ def responder_broma_molestosa(message):
 
     if coincide_alguna(message.content, INSULTOS_CHILENOS_JUGUETONES):
         return elegir([
+            "Ya, weón, no te agrandes. Si me vas a molestar, al menos trae café.",
+            "Mira, weona, te dejo pasar una porque me caes bien. Ahora invítame una cerveza.",
+            "Qué weón eres; me distraigo un minuto y ya estás molestando a tu comandante.",
+            "Qué weona saliste hoy, ¿ah? Anda a traerme un café y quedamos a mano.",
             "¿Weona yo? Soy la comandante de NERV; mínimo espera a que termine el café para insultarme.",
             "¿Aweoná? Mira quién habla... Te dejo pasar una porque me caes bien, pero me debes una cerveza.",
             "Qué manera de saludar. Si vas a molestarme, trae café y hazlo con un poco más de estilo.",
