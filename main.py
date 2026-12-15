@@ -46,6 +46,7 @@ ultimo_mensaje_espontaneo = {}
 
 contexto_canal = {}
 preguntas_pendientes = {}
+quizzes_activos = {}
 
 contador_humor = 0
 limite_humor = random.randint(25, 45)
@@ -984,6 +985,7 @@ REACCIONES_COMANDOS = {
     "shinji": "🧑",
     "asuka": "🔥",
     "rei": "❄️",
+    "quiz": "🎮",
     "limpiar": "🧹",
     "kick": "👢",
     "ban": "🔨"
@@ -1025,6 +1027,7 @@ async def ayuda(ctx):
             "`!pregunta` — Te hago una pregunta de sí/no\n"
             "`!respuesta sí/no` — Responde a mi última pregunta\n"
             "`!rol` — Ver interacciones de rol; usa `!rol [texto]` para hablar\n"
+            "`!quiz` — Juega un quiz de Evangelion; responde A, B, C o D\n"
             "`!beso` — Dale un beso en la mejilla a Misato\n"
             "Misato reacciona al comando con un emoji según lo que le pidas."
         ),
@@ -1087,6 +1090,231 @@ async def ayuda(ctx):
 @bot.command(name="hola")
 async def hola(ctx):
     await ctx.send(adaptar_respuesta(elegir(SALUDOS)))
+
+
+PREGUNTAS_QUIZ = {
+    "facil": [
+        ("¿Qué Evangelion pilota Shinji Ikari?", ["EVA-00", "EVA-01", "EVA-02", "EVA-03"], "B", "Shinji pilota el EVA-01."),
+        ("¿Qué unidad pilota principalmente Asuka en la serie original?", ["EVA-00", "EVA-01", "EVA-02", "EVA-04"], "C", "Asuka pilota el EVA-02."),
+        ("¿Cuál es la misión principal de NERV?", ["Combatir a los Ángeles", "Explorar el espacio", "Construir ciudades", "Entrenar a la policía"], "A", "NERV organiza la defensa contra los Ángeles usando los Evangelion."),
+        ("¿Quién pilota el EVA-00?", ["Asuka", "Shinji", "Misato", "Rei"], "D", "Rei Ayanami es la piloto del EVA-00."),
+        ("¿Cómo se llama el pingüino que vive con Misato?", ["Pen Pen", "Puka", "Pingu", "Koro"], "A", "El compañero de casa de Misato es Pen Pen."),
+        ("¿Cuál es el rango de Misato en NERV?", ["Jefa de pilotos", "Comandante de operaciones", "Directora científica", "Comandante de SEELE"], "B", "Misato Katsuragi es comandante de operaciones de NERV."),
+        ("¿En qué ciudad ficticia está la sede de NERV?", ["Osaka-2", "Kyoto-3", "Tokyo-3", "Hakone-1"], "C", "La historia se desarrolla principalmente en Tokyo-3."),
+        ("¿Quién es el comandante de NERV?", ["Ryoji Kaji", "Kozo Fuyutsuki", "Gendo Ikari", "Shigeru Aoba"], "C", "Gendo Ikari dirige NERV.")
+    ],
+    "media": [
+        ("¿Qué líquido naranja llena las cápsulas de los pilotos?", ["LCL", "S2", "N²", "ATF"], "A", "Las cápsulas se llenan de LCL, que facilita la conexión del piloto con el Evangelion."),
+        ("¿Quién es la madre de Shinji y está vinculada al alma del EVA-01?", ["Kyoko Zeppelin Soryu", "Naoko Akagi", "Yui Ikari", "Maya Ibuki"], "C", "Yui Ikari es la madre de Shinji y su alma quedó vinculada al EVA-01."),
+        ("¿En qué continente ocurrió el Segundo Impacto?", ["Asia", "Antártida", "Europa", "África"], "B", "El Segundo Impacto ocurrió en la Antártida en el año 2000."),
+        ("¿Qué Ángel infecta al EVA-03?", ["Ireul", "Bardiel", "Leliel", "Arael"], "B", "Bardiel toma control del EVA-03 durante su prueba en Japón."),
+        ("¿Cómo se llama el sistema de supercomputadoras de NERV?", ["MAGI", "S²", "SEELE", "JET Alone"], "A", "El sistema MAGI coordina operaciones y decisiones en la sede de NERV."),
+        ("¿Quién es el Quinto Niño?", ["Toji Suzuhara", "Kaworu Nagisa", "Kensuke Aida", "Ryoji Kaji"], "B", "Kaworu Nagisa es presentado como el Quinto Niño."),
+        ("¿Qué Ángel aparece como un enorme globo con un patrón en blanco y negro?", ["Sahaquiel", "Ramiel", "Israfel", "Matarael"], "A", "Sahaquiel desciende desde la órbita hacia la Tierra."),
+        ("¿Qué unidad es conocida como el prototipo de Evangelion?", ["EVA-00", "EVA-01", "EVA-02", "EVA-03"], "A", "El EVA-00 es el prototipo; el EVA-01 es una unidad de prueba.")
+    ],
+    "dificil": [
+        ("¿Qué Ángel ataca a Asuka desde la órbita con una agresión psicológica?", ["Arael", "Leliel", "Ireul", "Armisael"], "A", "Arael, el Ángel número 15, ataca la mente de Asuka desde la órbita."),
+        ("¿Qué Ángel invade los sistemas de NERV como microorganismos y trata de penetrar MAGI?", ["Bardiel", "Ireul", "Sandalphon", "Matarael"], "B", "Ireul, el Ángel número 11, se infiltra en los sistemas de NERV."),
+        ("¿Qué Ángel absorbe al EVA-01 en una sombra que contiene un espacio tipo mar de Dirac?", ["Zeruel", "Leliel", "Gaghiel", "Sachiel"], "B", "Leliel, el Ángel número 12, atrapa al EVA-01 en su dimensión de sombra."),
+        ("¿Cuál es el número de Ángel de Kaworu Nagisa?", ["Decimocuarto", "Decimoquinto", "Decimosexto", "Decimoséptimo"], "D", "Kaworu es Tabris, el Ángel número 17."),
+        ("¿Qué Ángel se fusiona con el EVA-00 y provoca que Rei intente destruirse junto con él?", ["Armisael", "Arael", "Leliel", "Israfel"], "A", "Armisael, el Ángel número 16, se fusiona con el EVA-00."),
+        ("¿Qué Ángel derrota a los EVA-00 y EVA-02 antes de penetrar las defensas de NERV?", ["Ramiel", "Zeruel", "Sahaquiel", "Bardiel"], "B", "Zeruel, el Ángel número 14, atraviesa las defensas de NERV."),
+        ("¿Qué tres nombres llevan las unidades del sistema MAGI?", ["Melchior, Balthasar y Casper", "Adam, Lilith y Eva", "Golgotha, Geofront y Terminal Dogma", "Shinji, Rei y Asuka"], "A", "Las tres unidades de MAGI se llaman Melchior, Balthasar y Casper."),
+        ("¿Qué Ángel aparece como un embrión dentro del volcán Asama?", ["Sandalphon", "Gaghiel", "Israfel", "Sahaquiel"], "A", "Sandalphon es descubierto en estado embrionario dentro del volcán Asama.")
+    ]
+}
+
+DIFICULTADES_QUIZ = {
+    "facil": "facil",
+    "fácil": "facil",
+    "faciles": "facil",
+    "fáciles": "facil",
+    "media": "media",
+    "medio": "media",
+    "intermedia": "media",
+    "intermedio": "media",
+    "dificil": "dificil",
+    "difícil": "dificil",
+    "dificiles": "dificil",
+    "difíciles": "dificil"
+}
+PREGUNTAS_POR_QUIZ = 5
+TIEMPO_LIMITE_QUIZ = 600
+
+
+def clave_quiz(canal_id, usuario_id):
+    return (canal_id, usuario_id)
+
+
+def dificultad_quiz(texto):
+    return DIFICULTADES_QUIZ.get(normalizar(texto).strip())
+
+
+def alternativa_quiz(texto):
+    coincidencia = re.fullmatch(r"\s*([a-d])[\).]?\s*", texto, re.IGNORECASE)
+    return coincidencia.group(1).upper() if coincidencia else None
+
+
+async def enviar_pregunta_quiz(canal, quiz):
+    numero = quiz["indice"] + 1
+    pregunta, opciones, _, _ = quiz["preguntas"][quiz["indice"]]
+    letras = ("A", "B", "C", "D")
+    opciones_formateadas = "\n".join(
+        f"**{letra})** {opcion}"
+        for letra, opcion in zip(letras, opciones)
+    )
+    await canal.send(
+        f"**Pregunta {numero}/{PREGUNTAS_POR_QUIZ} · "
+        f"Dificultad {quiz['dificultad']}**\n"
+        f"{pregunta}\n\n{opciones_formateadas}\n\n"
+        "Responde con **A**, **B**, **C** o **D** (sin `!`)."
+    )
+
+
+async def iniciar_quiz(canal, clave, dificultad):
+    preguntas = random.sample(
+        PREGUNTAS_QUIZ[dificultad],
+        PREGUNTAS_POR_QUIZ
+    )
+    quiz = {
+        "dificultad": dificultad,
+        "preguntas": preguntas,
+        "indice": 0,
+        "puntos": 0,
+        "actualizado": time.time()
+    }
+    quizzes_activos[clave] = quiz
+    await enviar_pregunta_quiz(canal, quiz)
+
+
+async def procesar_mensaje_quiz(message):
+    clave = clave_quiz(message.channel.id, message.author.id)
+    ahora = time.time()
+    for clave_antigua, quiz_antiguo in list(quizzes_activos.items()):
+        if (
+            clave_antigua != clave
+            and ahora - quiz_antiguo["actualizado"] > TIEMPO_LIMITE_QUIZ
+        ):
+            quizzes_activos.pop(clave_antigua, None)
+
+    quiz = quizzes_activos.get(clave)
+
+    if quiz is None:
+        return False
+
+    texto = message.content.strip()
+
+    if quiz["dificultad"] is None:
+        dificultad = dificultad_quiz(texto)
+        if dificultad is None:
+            return False
+        if time.time() - quiz["actualizado"] > TIEMPO_LIMITE_QUIZ:
+            quizzes_activos.pop(clave, None)
+            await message.channel.send(
+                f"{message.author.mention}, la selección de dificultad expiró. "
+                "Inicia otro quiz con `!quiz`."
+            )
+            return True
+        await iniciar_quiz(message.channel, clave, dificultad)
+        return True
+
+    alternativa = alternativa_quiz(texto)
+    if alternativa is None:
+        return False
+
+    if time.time() - quiz["actualizado"] > TIEMPO_LIMITE_QUIZ:
+        quizzes_activos.pop(clave, None)
+        await message.channel.send(
+            f"{message.author.mention}, el quiz expiró por inactividad. "
+            "Inicia otro con `!quiz`."
+        )
+        return True
+
+    _, opciones, correcta, explicacion = quiz["preguntas"][quiz["indice"]]
+    acierto = alternativa == correcta
+
+    try:
+        await message.add_reaction("✅" if acierto else "❌")
+    except (discord.Forbidden, discord.HTTPException) as error:
+        logger.warning("No pude reaccionar a la respuesta del quiz: %s", error)
+
+    if acierto:
+        quiz["puntos"] += 1
+        resultado = f"✅ ¡Correcto! {explicacion}"
+    else:
+        resultado = (
+            f"❌ No esta vez. La respuesta era **{correcta}) "
+            f"{opciones[ord(correcta) - ord('A')]}**. {explicacion}"
+        )
+
+    quiz["indice"] += 1
+    quiz["actualizado"] = time.time()
+
+    if quiz["indice"] >= PREGUNTAS_POR_QUIZ:
+        puntos = quiz["puntos"]
+        quizzes_activos.pop(clave, None)
+        cierre = (
+            "¡Excelente! Eres toda una experta en Evangelion."
+            if puntos == PREGUNTAS_POR_QUIZ
+            else "Nada mal. NERV todavía puede contar contigo."
+            if puntos >= 3
+            else "Parece que toca volver a estudiar los informes de NERV."
+        )
+        await message.channel.send(
+            f"{resultado}\n\n**Quiz terminado:** {message.author.mention} "
+            f"obtuvo **{puntos}/{PREGUNTAS_POR_QUIZ}**. {cierre}"
+        )
+        return True
+
+    await message.channel.send(resultado)
+    await enviar_pregunta_quiz(message.channel, quiz)
+    return True
+
+
+@bot.command(name="quiz")
+async def quiz(ctx, *, opcion=None):
+    clave = clave_quiz(ctx.channel.id, ctx.author.id)
+    quiz_actual = quizzes_activos.get(clave)
+
+    if opcion and normalizar(opcion).strip() in ("cancelar", "terminar"):
+        if quizzes_activos.pop(clave, None) is None:
+            await ctx.send("No tienes un quiz activo ahora mismo.")
+        else:
+            await ctx.send("Quiz cancelado. Cuando quieras, empezamos otro.")
+        return
+
+    if quiz_actual and time.time() - quiz_actual["actualizado"] <= TIEMPO_LIMITE_QUIZ:
+        await ctx.send(
+            "Ya tienes un quiz en curso. Responde con A, B, C o D, "
+            "o usa `!quiz cancelar` para terminarlo."
+        )
+        return
+
+    if quiz_actual:
+        quizzes_activos.pop(clave, None)
+
+    if opcion:
+        dificultad = dificultad_quiz(opcion)
+        if dificultad is None:
+            await ctx.send(
+                "Elige **fácil**, **media** o **difícil**, "
+                "o escribe `!quiz` para ver las opciones."
+            )
+            return
+        await iniciar_quiz(ctx.channel, clave, dificultad)
+        return
+
+    quizzes_activos[clave] = {
+        "dificultad": None,
+        "actualizado": time.time()
+    }
+    await ctx.send(
+        f"{ctx.author.mention}, ¡vamos con un quiz de Evangelion! "
+        "Elige la dificultad escribiendo **fácil**, **media** o **difícil** "
+        "(sin `!`). También puedes iniciar directamente con "
+        "`!quiz fácil`, `!quiz media` o `!quiz difícil`. Habrá cinco preguntas."
+    )
 
 
 @bot.command(name="misato")
@@ -1598,9 +1826,13 @@ async def antes_de_charla():
 
 @bot.event
 async def on_message(message):
-    if message.guild is not None and not message.author.bot:
-        ultimo_canal_activo[message.channel.id] = time.time()
-        registrar_actividad()
+    if not message.author.bot:
+        if message.guild is not None:
+            ultimo_canal_activo[message.channel.id] = time.time()
+            registrar_actividad()
+
+        if await procesar_mensaje_quiz(message):
+            return
 
     await bot.process_commands(message)
 
