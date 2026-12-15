@@ -43,6 +43,7 @@ bot.remove_command("help")
 
 ultimo_canal_activo = {}
 ultimo_mensaje_espontaneo = {}
+ultimo_mensaje_conversacion = {}
 
 contexto_canal = {}
 preguntas_pendientes = {}
@@ -1555,19 +1556,94 @@ RESPUESTAS_ROL = [
             "A veces solo hace falta parar un momento y respirar. No tienes que cargar con todo a solas.",
             "¿Quieres contarme qué pasó o prefieres que intentemos distraerte un rato?"
         ]
+    ),
+    (
+        ["evangelion", "anime favorito", "que anime"],
+        [
+            "Evangelion siempre me va a importar, aunque después de tantas misiones quizá debería ver algo más tranquilo. ¿Qué anime me recomiendas?",
+            "La historia tiene más capas de las que parece. ¿Qué personaje te interesa más?",
+            "No voy a fingir que la serie es fácil de explicar. ¿Qué parte te gusta más?"
+        ]
+    ),
+    (
+        ["amistad", "amigo", "amiga", "amigos"],
+        [
+            "La gente en quien puedes confiar hace que hasta los días difíciles pesen menos. ¿Tienes una amistad así?",
+            "No hace falta hablar todo el tiempo para saber que alguien está ahí. ¿Qué valoras más en una amistad?",
+            "Los amigos también pueden decirte cuando estás haciendo una tontería. A veces hace falta."
+        ]
+    ),
+    (
+        ["confias en mi", "puedes confiar", "confianza"],
+        [
+            "La confianza se construye con el tiempo, pero me gusta que podamos hablar así.",
+            "Después de trabajar en NERV, aprendí que confiar en el equipo es indispensable. ¿Y tú, confías fácilmente?",
+            "No siempre es sencillo bajar la guardia. Aun así, aquí estoy, escuchándote."
+        ]
+    ),
+    (
+        ["miedo", "asustado", "asustada", "preocupado", "preocupada"],
+        [
+            "No tienes que resolverlo todo de golpe. ¿Qué es lo que más te preocupa ahora?",
+            "Hasta los pilotos sienten miedo. Lo importante es no tener que enfrentarlo a solas.",
+            "Respira un momento. Si quieres, cuéntame qué pasó y lo pensamos juntos."
+        ]
+    ),
+    (
+        ["nerv", "trabajo", "mision", "misiones"],
+        [
+            "En NERV nunca faltan informes ni reuniones. ¿Cómo va tu propio trabajo o estudio?",
+            "Una misión sale mejor cuando todos se comunican. ¿Qué tarea tienes entre manos?",
+            "Si hoy pudiera cancelar una reunión, ya tendría el uniforme puesto. ¿Tú cómo descansas del trabajo?"
+        ]
+    ),
+    (
+        ["aburrido", "aburrida", "no se que hacer"],
+        [
+            "Podemos buscar algo para hacer. ¿Te apetece hablar de anime, jugar algo o escuchar música?",
+            "Un poco de aburrimiento no es una emergencia... aunque puedo ayudarte a remediarlo. ¿Qué sueles hacer para despejarte?",
+            "¿Qué tal una pregunta inesperada: si tuvieras la tarde libre, qué harías primero?"
+        ]
+    ),
+    (
+        ["como fue tu dia", "como estuvo tu dia", "que tal tu dia"],
+        [
+            "Con menos alarmas de las habituales, por suerte. ¿Y el tuyo, tuvo algún momento bueno?",
+            "Bastante ocupado, pero ahora estoy tomándome un descanso. ¿Qué fue lo mejor de tu día?",
+            "Sobreviví a los informes y eso ya cuenta como victoria. ¿Cómo te fue a ti?"
+        ]
+    ),
+    (
+        ["perdon", "lo siento", "disculpa"],
+        [
+            "No pasa nada. Podemos seguir hablando con calma.",
+            "Está bien, no te preocupes. ¿Qué querías contarme?",
+            "Acepto la disculpa. Ahora cuéntame, ¿qué hacemos?"
+        ]
     )
 ]
 
 
-def responder_rol(texto):
+def buscar_respuesta_rol(texto):
     for claves, respuestas in RESPUESTAS_ROL:
         if coincide_alguna(texto, claves):
             return elegir(respuestas)
 
+    return None
+
+
+def responder_rol(texto):
+    respuesta = buscar_respuesta_rol(texto)
+    if respuesta is not None:
+        return respuesta
+
     return elegir([
         "Te escucho. Puedes preguntarme cómo estoy, qué me gusta o qué estoy haciendo.",
-        "¿Mmm? Cuéntame un poco más; no soy buena adivinando.",
-        "Estoy aquí contigo. ¿Qué te gustaría hacer o conversar?"
+        "¿Mmm? Cuéntame un poco más; no soy buena adivinando. ¿Qué pasó después?",
+        "Estoy aquí contigo. ¿Qué te gustaría hacer o conversar?",
+        "Eso suena interesante. ¿Y cómo te hizo sentir?",
+        "¿En serio? Sigue, quiero saber cómo termina esa historia.",
+        "A ver, cuéntame más. ¿Qué ocurrió luego?"
     ])
 
 
@@ -1577,8 +1653,10 @@ async def rol(ctx, *, texto=None):
         await ctx.send(
             "Interacciones de rol: `!rol te amo`, `!rol abrázame`, "
             "`!rol ¿cómo estás?`, `!rol ¿qué te gusta?` o "
-            "`!rol ¿qué música escuchas?`, `!rol ¿qué videojuego te gusta?` "
-            "o `!rol ¿qué estás haciendo?`."
+            "`!rol ¿qué música escuchas?`, `!rol ¿qué videojuego te gusta?`, "
+            "`!rol ¿qué opinas de Evangelion?`, `!rol estoy aburrido` o "
+            "`!rol ¿cómo fue tu día?`. También puedes mencionarme en el canal "
+            "para conversar."
         )
         return
 
@@ -1787,6 +1865,58 @@ def elegir_respuesta_espontanea():
     return adaptar_respuesta(elegir(lista))
 
 
+TIEMPO_ENTRE_RESPUESTAS_CONVERSACION = 120
+
+
+def mensaje_dirigido_a_misato(message):
+    if bot.user and bot.user in message.mentions:
+        return True
+
+    referencia = message.reference
+    mensaje_referenciado = getattr(referencia, "resolved", None)
+    autor_referenciado = getattr(mensaje_referenciado, "author", None)
+
+    return bool(
+        bot.user
+        and autor_referenciado
+        and autor_referenciado.id == bot.user.id
+    )
+
+
+async def responder_conversacion(message):
+    if message.guild is None or message.author.bot:
+        return
+
+    contexto = await bot.get_context(message)
+    if contexto.valid:
+        return
+
+    canal_id = message.channel.id
+    ahora = time.time()
+    if ahora - ultimo_mensaje_conversacion.get(canal_id, 0) < TIEMPO_ENTRE_RESPUESTAS_CONVERSACION:
+        return
+
+    respuesta = buscar_respuesta_rol(message.content)
+    if respuesta is None:
+        respuesta = responder_pregunta(message.content, canal_id)
+    if respuesta is None:
+        respuesta = responder_rol(message.content)
+
+    contenido = adaptar_respuesta(respuesta)
+    if mensaje_dirigido_a_misato(message):
+        contenido = f"{message.author.mention}, {contenido}"
+
+    try:
+        await message.reply(contenido, mention_author=False)
+        ultimo_mensaje_conversacion[canal_id] = ahora
+    except (discord.Forbidden, discord.HTTPException) as error:
+        logger.warning(
+            "No pude continuar la conversación en %s: %s",
+            canal_id,
+            error
+        )
+
+
 @tasks.loop(minutes=INTERVALO_CHARLA_MINUTOS)
 async def charla_espontanea():
     ahora = time.time()
@@ -1797,6 +1927,8 @@ async def charla_espontanea():
         for canal_id, ultima in ultimo_canal_activo.items()
         if ahora - ultima < intervalo_segundos
         and ahora - ultimo_mensaje_espontaneo.get(canal_id, 0) >= intervalo_segundos
+        and ahora - ultimo_mensaje_conversacion.get(canal_id, 0)
+        >= TIEMPO_ENTRE_RESPUESTAS_CONVERSACION
     ]
 
     if not candidatos:
@@ -1811,6 +1943,7 @@ async def charla_espontanea():
         try:
             await canal.send(elegir_respuesta_espontanea())
             ultimo_mensaje_espontaneo[canal_id] = ahora
+            ultimo_mensaje_conversacion[canal_id] = ahora
         except (discord.Forbidden, discord.HTTPException) as error:
             logger.warning(
                 "No pude enviar un mensaje espontáneo en %s: %s",
@@ -1835,6 +1968,9 @@ async def on_message(message):
             return
 
     await bot.process_commands(message)
+
+    if not message.author.bot:
+        await responder_conversacion(message)
 
 
 # =========================================================
